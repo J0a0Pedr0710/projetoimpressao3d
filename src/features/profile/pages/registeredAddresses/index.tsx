@@ -10,6 +10,7 @@ import { AddressesList, Divider, RegisterAddressesStyle, Teste } from './style';
 
 export const RegisterAddresses = () => {
   const { registeredAddresses } = messages.titles;
+  const { addAddress } = messages.texts;
 
   const handleNavigation = (event?: React.MouseEvent<HTMLButtonElement>, addressId?: string) => {
     const to = addressId ? `/profile/address/${addressId}` : '/profile/addAddress';
@@ -31,10 +32,7 @@ export const RegisterAddresses = () => {
 
       <Divider />
       <AddressesList>
-        <AddAddress
-          onClick={() => handleNavigation(undefined, undefined)}
-          title="Adicionar endereço"
-        />
+        <AddAddress onClick={() => handleNavigation(undefined, undefined)} title={addAddress} />
         <ProfileAddressCard />
       </AddressesList>
     </Teste>

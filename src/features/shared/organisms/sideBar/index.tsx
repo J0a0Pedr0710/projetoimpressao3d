@@ -9,13 +9,14 @@ import { SidebarLink } from '@/features/shared/molecules/sidebarLink';
 import { Container, Overflow } from './style';
 
 export const SideBar = () => {
-  const { user, logout } = useAuth();
+  const { user, logout, isTokenValid } = useAuth();
   const { isScreenXs, layoutMenuOpen, setLayoutMenuOpen, pathname } = useApp();
 
   const { out } = messages.texts;
 
   const sideBarOptions = defaultSidebarOptions.filter((option) => {
-    const hasPermission = option.enableTypes.some((type) => user.permissions.includes(type));
+    const userTypes = user?.permissions?.length ? user.permissions : ['GUEST'];
+    const hasPermission = option.enableTypes.some((type) => userTypes.includes(type));
     const showOnPath = option.showOnPath ? pathname.includes(option.showOnPath) : true;
     return hasPermission && showOnPath;
   });
@@ -41,14 +42,16 @@ export const SideBar = () => {
           <SidebarLink key={option.name} option={option} />
         ))}
         <div className="space" />
-        <Tooltip id="out" disable={isOpen} color="error" render={<>{out}</>} place="right">
-          <button className="offButton" onClick={logout} data-testid={`sidebar-link-out`}>
-            <Icon icon="logout" color="error" size={6} />
-            <Text className="sideText" textColor="error" isBold data-testid={`sidebar-text-out`}>
-              {out}
-            </Text>
-          </button>
-        </Tooltip>
+        {isTokenValid && (
+          <Tooltip id="out" disable={isOpen} color="error" render={<>{out}</>} place="right">
+            <button className="offButton" onClick={logout} data-testid={`sidebar-link-out`}>
+              <Icon icon="logout" color="error" size={6} />
+              <Text className="sideText" textColor="error" isBold data-testid={`sidebar-text-out`}>
+                {out}
+              </Text>
+            </button>
+          </Tooltip>
+        )}
       </Container>
       {isOpen && !isScreenXs && <Overflow data-testid="sidebar-overflow" />}
     </>
