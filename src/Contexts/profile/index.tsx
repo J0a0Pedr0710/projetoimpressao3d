@@ -99,10 +99,11 @@ export const ProfileProvider = ({ children }: IProvider) => {
             access: response.permissions.join(', '),
             telephone: response.telephone ?? '',
             ddi: brazilCountry.ddi,
-            documents: response.documents ?? [],
+            documents: [],
             createdAt: createdAt ? new Date(createdAt) : new Date(),
             firstName: response.firstName,
             lastName: response.lastName,
+            favorites: response.favorites ?? [],
           };
 
           setProfile(loadedProfile);

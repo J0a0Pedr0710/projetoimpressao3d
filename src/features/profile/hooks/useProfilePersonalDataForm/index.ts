@@ -47,7 +47,7 @@ export const useProfilePersonalDataForm = () => {
         firstName: profile.firstName,
         lastName: profile.lastName,
         email: profile.email,
-        documents: profile.documents
+        documents: (profile.documents ?? [])
           .filter(
             (document): document is { typeDocument: ETypeDocuments; valueDocument: string } =>
               document.typeDocument !== null && document.valueDocument !== null,

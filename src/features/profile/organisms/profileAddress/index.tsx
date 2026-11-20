@@ -1,8 +1,8 @@
 import { messages } from '@/assets/messages';
 import { brazilCountry } from '@/constants/countries';
-import { GridItem } from '@/features/shared/molecules/gridItem';
 import { Title } from '@/features/shared/atoms/title';
 import { ControlInput } from '@/features/shared/molecules/controlInput';
+import { GridItem } from '@/features/shared/molecules/gridItem';
 import { formatPhoneNumber } from '@/utils/format/formatPhone';
 import { getCepLength } from '@/utils/services/getCepLength';
 import { getCountryMask } from '@/utils/services/getCountryMask';
