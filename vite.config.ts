@@ -24,6 +24,12 @@ const config: Config = {
       include: [
         'src/contexts/**/*.tsx',
         'src/hooks/**/*.ts',
+        'src/features/register/**/*.ts',
+        'src/features/signIn/**/*.ts',
+        'src/features/signUp/**/*.ts',
+        'src/features/catalog/**/*.ts',
+        'src/features/profile/**/*.ts',
+        'src/features/shared/**/*.ts',
         'src/schemas/**/*.ts',
         'src/utils/format/**/*.ts',
         'src/utils/models/**/*.ts',

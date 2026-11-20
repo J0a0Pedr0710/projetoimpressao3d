@@ -72,18 +72,18 @@ export const AuthProvider = ({ children }: IProvider) => {
   }, [token]);
 
   useEffect(() => {
-    const allowRoutes = ['/sign-up/confirm', '/forgotPassword'];
-    if (!token && !allowRoutes.includes(pathname)) {
+    const allowRoutes = ['/sign-up/confirm', '/forgotPassword', '/', '/sobre'];
+    if (!token && !allowRoutes.includes(pathname) && !pathname.startsWith('/products')) {
       logout();
     }
   }, [token]);
 
-  const logout = () => {
+  const logout = (redirect = true) => {
     setUser(emptyUser);
     setLoading(true);
     setIsTokenValid(false);
     setToken(undefined);
-    navigate('/');
+    if (redirect) navigate('/sign-in');
     setTimeout(() => {
       setLoading(false);
     }, 200);

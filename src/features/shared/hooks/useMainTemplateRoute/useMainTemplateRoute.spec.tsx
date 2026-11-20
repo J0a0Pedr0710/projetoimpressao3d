@@ -5,8 +5,8 @@ import { RouterProvider, createMemoryRouter } from 'react-router-dom';
 
 import {
   cartRouteHandle,
+  editProfileAddressRouteHandle,
   homePage,
-  profileAddressRouteHandle,
   profileRouteHandle,
 } from '@/constants/mainTemplateRouteHandles';
 import { MainTemplateProvider } from '@/contexts/mainTemplate';
@@ -45,9 +45,23 @@ const createWrapper = (initialEntry: string) => {
           children: [
             {
               path: 'address',
-              handle: profileAddressRouteHandle,
+              handle: editProfileAddressRouteHandle,
               element: children,
             },
+          ],
+        },
+        {
+          path: '/dashboard',
+          handle: {
+            pages: [],
+            actualPage: '',
+            hideBreadCrumb: true,
+            allowContextLoading: false,
+            mobileUserSectionIsVisible: true,
+          },
+          children: [
+            { index: true, element: children },
+            { path: 'representative', element: children },
           ],
         },
         { path: '/icons', element: children },
@@ -118,8 +132,8 @@ describe('useMainTemplateRoute', () => {
       wrapper: createWrapper('/profile/address'),
     });
 
-    expect(result.current.pages).toEqual(profileAddressRouteHandle.pages);
-    expect(result.current.actualPage).toBe(profileAddressRouteHandle.actualPage);
+    expect(result.current.pages).toEqual(editProfileAddressRouteHandle.pages);
+    expect(result.current.actualPage).toBe(editProfileAddressRouteHandle.actualPage);
   });
 
   it('should override route handle values with props', () => {

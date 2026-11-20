@@ -1,7 +1,9 @@
-import { act, renderHook } from '@testing-library/react';
+import { act, renderHook, waitFor } from '@testing-library/react';
+import { useNavigate } from 'react-router-dom';
 
 import { messages } from '@/assets/messages';
 import { useApp, useAuth, useProfile } from '@/contexts';
+import { locationController } from '@/controllers/location';
 import { apiMock } from '@/test/common/apiMock';
 import { MockImport, MockValue } from '@/test/common/importMock';
 import { mockAppContext } from '@/test/mocks/contexts';
@@ -10,12 +12,21 @@ import { ETypeDocuments } from '@/types/enum';
 import { useProfileAddressCreateForm } from '.';
 
 vi.mock('@/contexts');
+vi.mock('react-router-dom');
+vi.mock('@/controllers/location');
 
 MockImport([useApp, useAuth, useProfile]);
 
 describe('useProfileAddressCreateForm', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    MockValue(useNavigate, vi.fn());
+    vi.mocked(locationController.getLocation).mockResolvedValue({
+      city: 'Rio de Janeiro',
+      state: 'Rio de Janeiro',
+      street: 'Rua Nova',
+      neighborhood: 'Copacabana',
+    } as never);
 
     MockValue(useApp, mockAppContext);
     MockValue(useAuth, {
@@ -55,6 +66,14 @@ describe('useProfileAddressCreateForm', () => {
       result.current.setValue('address.state', 'Rio de Janeiro');
       result.current.setValue('address.neighborhood', 'Copacabana');
       result.current.setValue('telephone', '11977777777');
+      result.current.setValue('address.city', 'Rio de Janeiro');
+      result.current.setValue('address.state', 'Rio de Janeiro');
+      result.current.setValue('address.neighborhood', 'Copacabana');
+      result.current.setValue('telephone', '11977777777');
+    });
+
+    await waitFor(() => {
+      expect(locationController.getLocation).toHaveBeenCalled();
     });
 
     await act(async () => {
@@ -82,6 +101,15 @@ describe('useProfileAddressCreateForm', () => {
       result.current.setValue('address.street', 'Rua Nova');
       result.current.setValue('address.number', '789');
       result.current.setValue('address.cep', '98765432');
+      result.current.setValue('address.city', 'Rio de Janeiro');
+      result.current.setValue('address.state', 'Rio de Janeiro');
+      result.current.setValue('address.neighborhood', 'Copacabana');
+      result.current.setValue('telephone', '11977777777');
+      result.current.setValue('address.cep', '98765432');
+    });
+
+    await waitFor(() => {
+      expect(locationController.getLocation).toHaveBeenCalled();
     });
 
     await act(async () => {
@@ -101,6 +129,15 @@ describe('useProfileAddressCreateForm', () => {
     await act(async () => {
       result.current.setValue('address.street', 'Rua Nova');
       result.current.setValue('address.number', '789');
+      result.current.setValue('address.cep', '98765432');
+      result.current.setValue('address.city', 'Rio de Janeiro');
+      result.current.setValue('address.state', 'Rio de Janeiro');
+      result.current.setValue('address.neighborhood', 'Copacabana');
+      result.current.setValue('telephone', '11977777777');
+    });
+
+    await waitFor(() => {
+      expect(locationController.getLocation).toHaveBeenCalled();
     });
 
     await act(async () => {

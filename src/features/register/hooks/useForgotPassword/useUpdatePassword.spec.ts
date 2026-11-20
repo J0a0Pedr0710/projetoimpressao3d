@@ -44,7 +44,7 @@ describe('useUpdatePassword', () => {
   });
 
   it('should update password and navigate on success', async () => {
-    apiMock({ data: undefined, method: 'patch', instance: 'apiProject3DServer' });
+    apiMock({ data: undefined, method: 'post', instance: 'apiProject3DServer' });
 
     const { result } = renderHook(() => useUpdatePassword());
 
@@ -66,7 +66,7 @@ describe('useUpdatePassword', () => {
   it('should show string error and fallback error on failure', async () => {
     apiMock({
       data: { error: 'Erro' },
-      method: 'patch',
+      method: 'post',
       error: true,
       instance: 'apiProject3DServer',
     });
@@ -85,7 +85,7 @@ describe('useUpdatePassword', () => {
     const { openAlert } = useApp();
 
     expect(openAlert).toHaveBeenCalledWith('Erro', 'error');
-    expect(openAlert).toHaveBeenCalledWith(messages.error.UpdatePasswordError, 'error');
+    expect(openAlert).toHaveBeenCalledWith(messages.error.updatePasswordError, 'error');
   });
 
   it('should toggle password visibility states', () => {

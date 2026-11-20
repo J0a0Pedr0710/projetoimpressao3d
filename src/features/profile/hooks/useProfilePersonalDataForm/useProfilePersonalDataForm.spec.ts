@@ -1,4 +1,5 @@
-import { act, renderHook } from '@testing-library/react';
+import { act, renderHook, waitFor } from '@testing-library/react';
+import { useNavigate } from 'react-router-dom';
 
 import { messages } from '@/assets/messages';
 import { useApp, useAuth, useProfile } from '@/contexts';
@@ -10,12 +11,14 @@ import { ETypeDocuments } from '@/types/enum';
 import { useProfilePersonalDataForm } from '.';
 
 vi.mock('@/contexts');
+vi.mock('react-router-dom');
 
 MockImport([useApp, useAuth, useProfile]);
 
 describe('useProfilePersonalDataForm', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    MockValue(useNavigate, vi.fn());
 
     MockValue(useApp, mockAppContext);
     MockValue(useAuth, {
@@ -55,7 +58,13 @@ describe('useProfilePersonalDataForm', () => {
       result.current.setValue('firstName', 'Jane');
       result.current.setValue('lastName', 'Smith');
       result.current.setValue('email', 'jane@example.com');
+      result.current.setValue('telephone', '11999999999');
+      result.current.setValue('documents', [
+        { typeDocument: ETypeDocuments.CPF, valueDocument: '52998224725' },
+      ]);
     });
+
+    await waitFor(() => expect(result.current.errors).toEqual({}));
 
     await act(async () => {
       result.current.onSubmitPersonalData();
@@ -80,6 +89,10 @@ describe('useProfilePersonalDataForm', () => {
       result.current.setValue('firstName', 'Jane');
       result.current.setValue('lastName', 'Smith');
       result.current.setValue('email', 'jane@example.com');
+      result.current.setValue('telephone', '11999999999');
+      result.current.setValue('documents', [
+        { typeDocument: ETypeDocuments.CPF, valueDocument: '52998224725' },
+      ]);
     });
 
     await act(async () => {
@@ -100,6 +113,10 @@ describe('useProfilePersonalDataForm', () => {
       result.current.setValue('firstName', 'Jane');
       result.current.setValue('lastName', 'Smith');
       result.current.setValue('email', 'jane@example.com');
+      result.current.setValue('telephone', '11999999999');
+      result.current.setValue('documents', [
+        { typeDocument: ETypeDocuments.CPF, valueDocument: '52998224725' },
+      ]);
     });
 
     await act(async () => {

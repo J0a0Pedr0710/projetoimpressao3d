@@ -1,7 +1,9 @@
 import { act, renderHook } from '@testing-library/react';
+import { useNavigate, useParams } from 'react-router-dom';
 
 import { messages } from '@/assets/messages';
 import { useApp, useAuth, useProfile } from '@/contexts';
+import { locationController } from '@/controllers/location';
 import { apiMock } from '@/test/common/apiMock';
 import { MockImport, MockValue } from '@/test/common/importMock';
 import { mockAppContext } from '@/test/mocks/contexts';
@@ -10,12 +12,22 @@ import { ETypeDocuments } from '@/types/enum';
 import { useProfileAddressEditForm } from '.';
 
 vi.mock('@/contexts');
+vi.mock('react-router-dom');
+vi.mock('@/controllers/location');
 
 MockImport([useApp, useAuth, useProfile]);
 
 describe('useProfileAddressEditForm', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    MockValue(useNavigate, vi.fn());
+    MockValue(useParams, { addressId: 'address-123' });
+    vi.mocked(locationController.getLocation).mockResolvedValue({
+      city: 'Rio de Janeiro',
+      state: 'Rio de Janeiro',
+      street: 'Nova Rua',
+      neighborhood: 'Centro',
+    } as never);
 
     MockValue(useApp, mockAppContext);
     MockValue(useAuth, {

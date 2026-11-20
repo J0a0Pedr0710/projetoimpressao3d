@@ -103,7 +103,7 @@ export const ProfileOptionsMenu = () => {
               <Icon icon="arrowUpSquare" color="neutral900" size={4.5} />
             </MenuItemStyled>
 
-            <MenuItemStyled onClick={logout}>
+            <MenuItemStyled onClick={() => logout()}>
               <Icon icon="logout" color="error" size={4.5} /> <Text textColor="error">{out}</Text>
             </MenuItemStyled>
           </MenuItems>

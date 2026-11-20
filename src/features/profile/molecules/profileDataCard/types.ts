@@ -4,7 +4,7 @@ export type IProfileDataCardProps = {
     lastName: string;
     email: string;
   };
-  onEdit?: () => void;
+  onEdit: (event?: React.MouseEvent<HTMLButtonElement>) => void;
   onExclude?: () => void;
   onChangePassword?: () => void;
 };

@@ -53,12 +53,14 @@ describe('AuthProvider context', () => {
     expect(result.current.isTokenValid).toBe(false);
   });
 
-  it('should allow unauthenticated users to access the sign-up route', () => {
-    MockValue(useLocation, { pathname: '/sign-up' });
+  it('should allow unauthenticated users to access public routes', () => {
+    const publicRoutes = ['/', '/sobre', '/sign-up/confirm', '/forgotPassword', '/products/123'];
 
-    setup();
-
-    expect(mockNavigate).not.toHaveBeenCalled();
+    publicRoutes.forEach((pathname) => {
+      MockValue(useLocation, { pathname });
+      setup();
+      expect(mockNavigate).not.toHaveBeenCalled();
+    });
   });
 
   it('should update token when setToken is called with a valid token', async () => {
@@ -136,7 +138,7 @@ describe('AuthProvider context', () => {
     expect(result.current.token).toBeUndefined();
     expect(result.current.user).toEqual(emptyUser);
     expect(result.current.isTokenValid).toBe(false);
-    expect(mockNavigate).toHaveBeenCalledWith('/');
+    expect(mockNavigate).toHaveBeenCalledWith('/sign-in');
     expect(mockSetLoading).toHaveBeenCalledWith(true);
 
     act(() => {

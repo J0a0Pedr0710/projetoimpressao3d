@@ -11,21 +11,35 @@ export const ProfileSummarySection = ({
   icon,
   onAction,
   title,
-}: IProfileSummarySectionProps) => (
-  <ProfileSummarySectionWrapper>
-    <ProfileSummaryHeader>
-      <ProfileSummaryHeading>
-        <Icon icon={icon} color="primary600" size={6} />
-        <Title isBold size="lg">
-          {title}
-        </Title>
-      </ProfileSummaryHeading>
+}: IProfileSummarySectionProps) => {
+  const hasAction = Boolean(actionLabel && onAction);
+  const hasHeading = Boolean(icon || title);
+  const hasHeader = hasHeading || hasAction;
 
-      <Button type="button" variant="secondary" onClick={onAction}>
-        {actionLabel}
-      </Button>
-    </ProfileSummaryHeader>
+  return (
+    <ProfileSummarySectionWrapper>
+      {hasHeader && (
+        <ProfileSummaryHeader>
+          {hasHeading && (
+            <ProfileSummaryHeading>
+              {icon && <Icon icon={icon} color="primary600" size={6} />}
+              {title && (
+                <Title isBold size="lg">
+                  {title}
+                </Title>
+              )}
+            </ProfileSummaryHeading>
+          )}
 
-    {children}
-  </ProfileSummarySectionWrapper>
-);
+          {hasAction && (
+            <Button type="button" variant="secondary" onClick={onAction}>
+              {actionLabel}
+            </Button>
+          )}
+        </ProfileSummaryHeader>
+      )}
+
+      {children}
+    </ProfileSummarySectionWrapper>
+  );
+};
