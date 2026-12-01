@@ -224,6 +224,21 @@ declare module 'props' {
     };
   };
 
+  type IBillingAddressInputModel = {
+    billingAddress: {
+      name?: string;
+      telephone?: string;
+      cep?: string;
+      country?: string;
+      street?: string;
+      number?: string;
+      complement?: string;
+      neighborhood?: string;
+      city?: string;
+      state?: string;
+    };
+  };
+
   type IColorPickerMenuProps = {
     color: string;
     setColor: (color: string) => void;
@@ -233,5 +248,23 @@ declare module 'props' {
   type IDocumentsOptions = {
     label: string;
     value: ETypeDocuments;
+  };
+
+  type ICreateProduct = {
+    name: string;
+    description: string;
+    price: number;
+  };
+
+  type IUpdateProduct = {
+    name?: string;
+    description?: string;
+    price?: number;
+    active?: boolean;
+  };
+
+  type IBuyProduct = {
+    quantity: number;
+    address: ICreateOrderAddress;
   };
 }

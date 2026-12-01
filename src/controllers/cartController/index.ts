@@ -3,13 +3,13 @@ import type { IAddProductToCart, ICreateOrderAddress } from '@/types/props';
 import type { ICreateOrderResponse, IProductCartResponse } from '@/types/response';
 import { errorMessage } from '@/utils/services/errorMessage';
 
-const routeProject3DServer = '/cart';
+const routeCart = '/cart';
 const routeOrders = '/orders';
 
 const addCart = (item: IAddProductToCart) =>
   new Promise<IProductCartResponse>((resolve, reject) =>
     apiProject3DServer
-      .post(routeProject3DServer, item)
+      .post(routeCart, item)
       .then(({ data }) => resolve(data))
       .catch((error) => reject(errorMessage(error))),
   );
