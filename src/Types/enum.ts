@@ -16,3 +16,10 @@ export enum ETypeDocuments {
   CPF = 'CPF',
   CNPJ = 'CNPJ',
 }
+
+export enum EPaymentMethod {
+  CREDIT = 'CREDIT',
+  DEBIT = 'DEBIT',
+  PIX = 'PIX',
+  BOLETO = 'BOLETO',
+}

@@ -6,31 +6,31 @@ describe('envSchema validation', () => {
   it('should accept all required env variables', () => {
     const parsed = envSchema.safeParse({
       WHATSAPP_NUMBER: '9999999999999',
-      API_KEY_PAGARME: 'live_abc123',
+      MP_PUBLIC_KEY: 'live_abc123',
       APP_ENV: 'production',
       API_PROJECT3DSERVER: 'https://api.Project3DServer.com',
     });
     expect(parsed.success).toBe(true);
   });
 
-  it('should reject missing API_KEY_PAGARME', () => {
+  it('should reject missing MP_PUBLIC_KEY', () => {
     const parsed = envSchema.safeParse({
       WHATSAPP_NUMBER: '9999999999999',
     });
     expect(parsed.success).toBe(false);
   });
 
-  it('should reject empty API_KEY_PAGARME', () => {
+  it('should reject empty MP_PUBLIC_KEY', () => {
     const parsed = envSchema.safeParse({
       WHATSAPP_NUMBER: '9999999999999',
-      API_KEY_PAGARME: '',
+      MP_PUBLIC_KEY: '',
     });
     expect(parsed.success).toBe(false);
   });
 
   it('should accept when APP_ENV is missing (optional)', () => {
     const parsed = envSchema.safeParse({
-      API_KEY_PAGARME: 'live_abc123',
+      MP_PUBLIC_KEY: 'live_abc123',
       API_PROJECT3DSERVER: 'https://api.Project3DServer.com',
       WHATSAPP_NUMBER: '9999999999999',
     });
@@ -39,7 +39,7 @@ describe('envSchema validation', () => {
 
   it('should reject missing WHATSAPP_NUMBER', () => {
     const parsed = envSchema.safeParse({
-      API_KEY_PAGARME: 'live_abc123',
+      MP_PUBLIC_KEY: 'live_abc123',
       APP_ENV: 'staging',
     });
     expect(parsed.success).toBe(false);
@@ -47,7 +47,7 @@ describe('envSchema validation', () => {
 
   it('should accept any string value for APP_ENV', () => {
     const parsed = envSchema.safeParse({
-      API_KEY_PAGARME: 'live_abc123',
+      MP_PUBLIC_KEY: 'live_abc123',
       APP_ENV: 'dev-local',
       API_PROJECT3DSERVER: 'https://api.Project3DServer.com',
       WHATSAPP_NUMBER: '9999999999999',

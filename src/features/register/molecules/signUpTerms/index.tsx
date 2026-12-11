@@ -33,7 +33,7 @@ export const SignUpTerms = ({ isChecked, setIsAccept, errorMessage }: ISignUpTer
             <a
               className="termLink"
               target="_blank"
-              href="https://plublic-postaqui-images.s3.us-east-1.amazonaws.com/docs/termo_de_uso.pdf"
+              href="https://3d-project-image.s3.us-east-1.amazonaws.com/docs/termo_de_uso.pdf"
               rel="noreferrer"
             >
               {project3DTerms}

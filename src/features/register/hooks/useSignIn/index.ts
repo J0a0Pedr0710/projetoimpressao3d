@@ -43,6 +43,7 @@ export const useSignIn = () => {
         if (response.token) {
           setToken(response.token);
           setUser(jwtDecode(response.token) as IUser);
+          navigate('/');
         }
       })
       .catch((errorMessage) => {
