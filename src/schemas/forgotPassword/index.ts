@@ -17,7 +17,7 @@ export const forgotPasswordSchema = {
 
 const { passwordNotMatch } = messages.texts;
 const { passValidationErrorMessage } = messages.error;
-const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).$/;
+const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).+$/;
 
 export const PasswordSchema = z
   .object({

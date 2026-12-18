@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+
 import { useApp } from '@/contexts';
 import { Icon } from '@/features/shared/atoms/icons';
 
@@ -12,10 +14,12 @@ export const TopBarMenu = () => {
         <Icon icon="menu" color="primary600" />
       </button>
       <LogoWrapper>
-        <img
-          src="https://3d-project-image.s3.us-east-1.amazonaws.com/Project-3D-Images/logo-couple-3D_539x214.webp"
-          alt="Logo Project"
-        />
+        <Link to="/">
+          <img
+            src="https://3d-project-image.s3.us-east-1.amazonaws.com/Project-3D-Images/logo-couple-3D_539x214.webp"
+            alt="Logo Project"
+          />
+        </Link>
       </LogoWrapper>
     </TopBarMenuWrapper>
   );

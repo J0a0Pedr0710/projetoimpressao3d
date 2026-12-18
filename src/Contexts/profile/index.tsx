@@ -103,6 +103,7 @@ export const ProfileProvider = ({ children }: IProvider) => {
             createdAt: createdAt ? new Date(createdAt) : new Date(),
             firstName: response.firstName,
             lastName: response.lastName,
+            favorites: response.favorites ?? [],
           };
 
           setProfile(loadedProfile);

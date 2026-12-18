@@ -1,5 +1,5 @@
 import { ForgotPasswordForm } from '@/features/register/organisms/forgotPasswordForm';
-import { LoginTemplate } from '@/features/register/templates/loginTemplate';
+import { LoginTemplate } from '@/features/shared/templates/loginTemplate';
 import { GridContainer } from '@/features/shared/molecules/gridContainer';
 import { GridItem } from '@/features/shared/molecules/gridItem';
 

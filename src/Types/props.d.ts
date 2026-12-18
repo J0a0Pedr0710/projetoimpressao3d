@@ -37,7 +37,7 @@ declare module 'props' {
   type ISideBarOptions = {
     icon: IIconKeys;
     name: string;
-    activeIcon: IIconKeys;
+    activeIcon?: IIconKeys;
     to: string;
     enableTypes: string[];
     showOnPath?: string;
@@ -224,6 +224,21 @@ declare module 'props' {
     };
   };
 
+  type IBillingAddressInputModel = {
+    billingAddress: {
+      name?: string;
+      telephone?: string;
+      cep?: string;
+      country?: string;
+      street?: string;
+      number?: string;
+      complement?: string;
+      neighborhood?: string;
+      city?: string;
+      state?: string;
+    };
+  };
+
   type IColorPickerMenuProps = {
     color: string;
     setColor: (color: string) => void;
@@ -233,5 +248,57 @@ declare module 'props' {
   type IDocumentsOptions = {
     label: string;
     value: ETypeDocuments;
+  };
+
+  type ICreateProduct = {
+    name: string;
+    description: string;
+    price: number;
+  };
+
+  type IUpdateProduct = {
+    name?: string;
+    description?: string;
+    price?: number;
+    active?: boolean;
+  };
+
+  type IMercadoPagoPayment =
+    | {
+        paymentType: 'card';
+        cardNumber: string;
+        cardholderName: string;
+        cardExpirationMonth: string;
+        cardExpirationYear: string;
+        securityCode: string;
+        installments: number;
+        payer: { email: string; identification: { type: string; number: string } };
+      }
+    | {
+        paymentType: 'pix';
+        payer: { email: string; identification: { type: string; number: string } };
+      }
+    | {
+        paymentType: 'boleto';
+        payer: {
+          email: string;
+          identification: { type: string; number: string };
+          firstName: string;
+          lastName: string;
+          address: {
+            zipCode: string;
+            streetName: string;
+            streetNumber: string;
+            neighborhood: string;
+            city: string;
+            federalUnit: string;
+          };
+        };
+      };
+
+  type IBuyProduct = {
+    quantity: number;
+    address: ICreateOrderAddress;
+    payment: IMercadoPagoPayment;
   };
 }

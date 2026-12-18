@@ -89,7 +89,7 @@ describe('useForgotPassword', () => {
 
     const { openAlert } = useApp();
 
-    expect(openAlert).toHaveBeenCalledWith(messages.error.ForgotPasswordError, 'error');
+    expect(openAlert).toHaveBeenCalledWith(messages.error.forgotPasswordError, 'error');
   });
 
   it('should navigate back when back button is clicked', () => {
