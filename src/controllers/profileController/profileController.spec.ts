@@ -1,11 +1,11 @@
 import { apiProject3DServer } from '@/services/api';
 import { apiMock } from '@/test/common/apiMock';
-
-import { profileController } from '.';
 import { ETypeDocuments } from '@/types/enum';
 
+import { profileController } from '.';
+
 describe('profileController', () => {
-  it('updates the profile with the payload as the request body', async () => {
+  it('updates the profile sending the payload wrapped in `data`', async () => {
     const data = {
       firstName: 'João',
       lastName: 'Silva',
@@ -22,7 +22,7 @@ describe('profileController', () => {
 
     await profileController.updateProfile(data);
 
-    expect(apiProject3DServer.patch).toHaveBeenCalledWith('/profile', data);
+    expect(apiProject3DServer.patch).toHaveBeenCalledWith('/profile', { data });
   });
 
   it('removes the profile address', async () => {

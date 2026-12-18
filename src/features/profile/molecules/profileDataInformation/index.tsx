@@ -5,7 +5,7 @@ import { Icon } from '@/features/shared/atoms/icons';
 import { Text } from '@/features/shared/atoms/text';
 
 export const ProfileDataInformation = ({ person }: IProfileDataInformation) => {
-  const { email } = messages.label;
+  const { email } = messages.labels;
 
   return (
     <ProfileDataInfoWrapper>

@@ -11,7 +11,7 @@ import type { IProfileAddress } from './types';
 
 export const ProfileAddress = ({ control, errors, disableFields }: IProfileAddress) => {
   const { street, cep, stateProvince, city, number, complement, neighborhood, phone } =
-    messages.label;
+    messages.labels;
   const { address } = messages.texts;
 
   return (

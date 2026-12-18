@@ -1,6 +1,7 @@
 import { AppProvider } from '@/contexts/app';
 import { AuthProvider } from '@/contexts/auth';
 import { BillingAddressProvider } from '@/contexts/billingAddress';
+import { CartProvider } from '@/contexts/cart';
 import { ProfileProvider } from '@/contexts/profile';
 import { SignUpProvider } from '@/contexts/signUp';
 import type { IProvider } from '@/types/contexts';
@@ -11,7 +12,9 @@ export const Providers = ({ children }: IProvider) => {
       <AuthProvider>
         <ProfileProvider>
           <BillingAddressProvider>
-            <SignUpProvider>{children}</SignUpProvider>
+            <CartProvider>
+              <SignUpProvider>{children}</SignUpProvider>
+            </CartProvider>
           </BillingAddressProvider>
         </ProfileProvider>
       </AuthProvider>

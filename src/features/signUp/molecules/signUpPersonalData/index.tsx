@@ -1,13 +1,13 @@
 import { messages } from '@/assets/messages';
-import { GridItem } from '@/features/shared/molecules/gridItem';
 import { Title } from '@/features/shared/atoms/title';
 import { ControlInput } from '@/features/shared/molecules/controlInput';
+import { GridItem } from '@/features/shared/molecules/gridItem';
 
 import type { ISignUpPersonalData } from './types';
 
 export const SignUpPersonalData = ({ control, errors }: ISignUpPersonalData) => {
   const { createProject3DAccount, personalData } = messages.titles;
-  const { firstName, lastName } = messages.label;
+  const { firstName, lastName } = messages.labels;
 
   return (
     <>

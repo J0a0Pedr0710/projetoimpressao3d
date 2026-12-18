@@ -15,7 +15,7 @@ export const AdminProductFormPage = () => {
   const { hasPermission } = usePermission();
   const { control, errors, onSubmit, updateImage } = useProductForm(productId);
   const { product, newProduct } = messages.titles;
-  const { name, description, price, active } = messages.label;
+  const { name, description, price, active } = messages.labels;
   const { save } = messages.texts;
 
   if (!hasPermission(EPermissions.ADMIN)) {
@@ -52,6 +52,17 @@ export const AdminProductFormPage = () => {
           isFullWidth
           errorMessage={errors.price?.message}
         />
+        {(['weight', 'width', 'height', 'length'] as const).map((field) => (
+          <ControlInput
+            key={field}
+            name={field}
+            control={control}
+            label={messages.labels[field]}
+            inputMode="decimal"
+            isFullWidth
+            errorMessage={errors[field]?.message}
+          />
+        ))}
         {productId && (
           <ControlInput name="active" control={control} label={active} type="checkbox" />
         )}

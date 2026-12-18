@@ -78,28 +78,44 @@ declare module 'models' {
     isDefault: boolean;
   };
 
-  type ICartItem = {
-    id: string;
-    type: 'SHIPPING' | 'WALLET';
-    amount: number;
-    discount: number;
-    nameOrigin?: string;
-    nameDestiny?: string;
-    cityOrigin?: string;
-    cityDestiny?: string;
-    stateOrigin?: string;
-    stateDestiny?: string;
-    carrier?: string;
-    enableCheck?: boolean;
-    isLoadingItem?: boolean;
-  };
-
   type IOrderItem = {
     productId: string;
     quantity: number;
     price: number;
     name: string;
-    imgUrl?: string;
+    imgUrl?: string | null;
+  };
+
+  /** Status do pagamento (Mercado Pago), mapeado no back-end. */
+  type IPaymentStatus =
+    'pending' | 'in_process' | 'paid' | 'rejected' | 'canceled' | 'refunded' | 'charged_back';
+
+  /** Status operacional (separação/envio), independente do pagamento. */
+  type IFulfillmentStatus = 'unfulfilled' | 'preparing' | 'shipped' | 'delivered' | 'returned';
+
+  type IPaymentType = 'card' | 'pix' | 'boleto';
+
+  type IOrderShipping = {
+    serviceId: number;
+    serviceName: string;
+    companyName: string | null;
+    price: number;
+    deliveryTime: number | null;
+  };
+
+  type IOrderPayment = {
+    id: string | null;
+    methodId: string | null;
+    type: IPaymentType | null;
+    statusDetail: string | null;
+    installments: number | null;
+    pixQrCode: string | null;
+    pixQrCodeBase64: string | null;
+    ticketUrl: string | null;
+    boletoBarCode: string | null;
+    boletoDigitableLine: string | null;
+    expiresAt: string | null;
+    requiresReview: boolean;
   };
 
   type IOrder = {
@@ -109,24 +125,65 @@ declare module 'models' {
       cep: string;
       street: string;
       number: string;
-      complement?: string;
+      complement?: string | null;
       neighborhood: string;
       city: string;
       state: string;
     };
     items: IOrderItem[];
+    subtotal: number;
+    shippingCost: number;
+    shipping: IOrderShipping | null;
     total: number;
-    status: 'pending' | 'paid' | 'canceled';
-    created_at: string;
-    updated_at: string;
+    /** Igual a paymentStatus; mantido por compatibilidade. */
+    status: IPaymentStatus;
+    paymentStatus: IPaymentStatus;
+    fulfillmentStatus: IFulfillmentStatus;
+    payment: IOrderPayment;
+    created_at: string | null;
+    updated_at: string | null;
   };
 
-  type IProductCartItem = {
+  type ICartLine = {
     productId: string;
-    quantity: number;
-    price: number;
     name: string;
-    imgUrl?: string;
+    imgUrl: string | null;
+    quantity: number;
+    unitPrice: number;
+    lineTotal: number;
+    available: boolean;
+    hasShippingData: boolean;
+  };
+
+  type ICart = {
+    items: ICartLine[];
+    subtotal: number;
+    hasUnavailableItems: boolean;
+  };
+
+  type IShippingOption = {
+    serviceId: number;
+    name: string;
+    companyName: string | null;
+    companyPicture: string | null;
+    price: number;
+    deliveryTime: number | null;
+  };
+
+  type IInstallmentOption = {
+    installments: number;
+    installmentAmount: number;
+    totalAmount: number;
+    installmentRate: number;
+    recommendedMessage: string | null;
+  };
+
+  type IInstallmentPlan = {
+    paymentMethodId: string;
+    paymentTypeId: string;
+    issuerId: string | null;
+    issuerName: string | null;
+    options: IInstallmentOption[];
   };
 
   type IProduct = {
@@ -136,6 +193,12 @@ declare module 'models' {
     price: number;
     imgUrl: string | null;
     active: boolean;
+    /** kg */
+    weight?: number | null;
+    /** cm */
+    width?: number | null;
+    height?: number | null;
+    length?: number | null;
     created_at: string | null;
   };
 }

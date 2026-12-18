@@ -12,7 +12,7 @@ import {
 } from './style';
 
 export const ForgotPasswordForm = () => {
-  const { mail } = messages.label;
+  const { mail } = messages.labels;
   const { recoverPassword, cancel } = messages.texts;
 
   const { control, onSubmit, handleBackButton } = useForgotPassword();

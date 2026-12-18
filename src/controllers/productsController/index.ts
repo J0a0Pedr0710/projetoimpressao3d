@@ -1,11 +1,7 @@
+import type { ICreateProduct, IUpdateProduct } from 'props';
+
 import { apiProject3DServer } from '@/services/api';
-import type { IBuyProduct, ICreateProduct, IUpdateProduct } from 'props';
-import type {
-  ICreateOrderResponse,
-  IProductResponse,
-  IProductsResponse,
-  IProfileResponse,
-} from '@/types/response';
+import type { IProductResponse, IProductsResponse, IProfileResponse } from '@/types/response';
 import { errorMessage } from '@/utils/services/errorMessage';
 
 const route = '/products';
@@ -88,14 +84,6 @@ const unfavoriteProduct = (productId: string) =>
       .catch((error) => reject(errorMessage(error))),
   );
 
-const buyProduct = (productId: string, data: IBuyProduct) =>
-  new Promise<ICreateOrderResponse>((resolve, reject) =>
-    apiProject3DServer
-      .post(`${route}/${productId}/buy`, data)
-      .then(({ data }) => resolve(data))
-      .catch((error) => reject(errorMessage(error))),
-  );
-
 export const productsController = {
   getProducts,
   getAdminProducts,
@@ -106,5 +94,4 @@ export const productsController = {
   deleteProduct,
   favoriteProduct,
   unfavoriteProduct,
-  buyProduct,
 };

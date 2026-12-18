@@ -50,7 +50,7 @@ export const Input = forwardRef<HTMLInputElement, IInput>(
     },
     ref,
   ) => {
-    const { notPossibleToModify } = messages.label;
+    const { notPossibleToModify } = messages.labels;
     const { isScreenXs, loading } = useApp();
     const inputRef = useRef<HTMLInputElement>(null);
     const [inputValue, setInputValue] = useState<string | number | readonly string[] | undefined>(

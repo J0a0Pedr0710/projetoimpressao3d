@@ -102,7 +102,7 @@ describe('AuthProvider context', () => {
     });
 
     await waitFor(() => {
-      expect(mockOpenAlert).toHaveBeenCalledWith(messages.error.sessionExpiredOnLogin, 'error');
+      expect(mockOpenAlert).toHaveBeenCalledWith(messages.errors.sessionExpiredOnLogin, 'error');
       expect(result.current.token).toBeUndefined();
       expect(result.current.isTokenValid).toBe(false);
     });

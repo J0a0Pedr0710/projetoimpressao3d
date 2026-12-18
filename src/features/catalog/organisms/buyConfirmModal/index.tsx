@@ -1,4 +1,5 @@
 import { messages } from '@/assets/messages';
+import { OrderTotals } from '@/features/cart/molecules/orderTotals';
 import { Button } from '@/features/shared/atoms/button';
 import { Icon } from '@/features/shared/atoms/icons';
 import { Modal } from '@/features/shared/atoms/modal';
@@ -22,19 +23,14 @@ export const BuyConfirmModal = ({
   onClose,
   onEdit,
   onFinalize,
-  productName,
-  quantity,
-  unitPrice,
-  address,
+  order,
   paymentMethod,
-  cardData,
+  card,
 }: IBuyConfirmModal) => {
+  const address = order?.shippingAddress;
   const addressText = address
     ? `${address.street}, ${address.number}${address.complement ? `, ${address.complement}` : ''} - ${address.neighborhood}, ${address.city} - ${address.state}`
     : '';
-
-  const isCard =
-    paymentMethod === EPaymentMethod.CREDIT || paymentMethod === EPaymentMethod.DEBIT;
 
   return (
     <Modal isOpen={isOpen} onClose={onClose}>
@@ -48,21 +44,33 @@ export const BuyConfirmModal = ({
           </CloseButton>
         </Header>
 
-        <Section>
-          <SectionTitle>{messages.texts.orderSummary}</SectionTitle>
-          <Row>
-            <Text isBold>{productName}</Text>
-            <Text>{quantity}x</Text>
-          </Row>
-          <Row>
-            <Text size="sm">{messages.texts.unitPrice}</Text>
-            <Text size="sm">{formatNumberToPrice(unitPrice)}</Text>
-          </Row>
-          <Row>
-            <Text isBold>{messages.texts.total}</Text>
-            <Text isBold>{formatNumberToPrice(unitPrice * quantity)}</Text>
-          </Row>
-        </Section>
+        {order && (
+          <Section>
+            <SectionTitle>{messages.texts.orderSummary}</SectionTitle>
+            {order.items.map((item) => (
+              <Row key={item.productId}>
+                <Text>
+                  {item.quantity}x {item.name}
+                </Text>
+                <Text>{formatNumberToPrice(item.price * item.quantity)}</Text>
+              </Row>
+            ))}
+            {order.shipping && (
+              <Text size="sm" textColor="neutral600">
+                {order.shipping.companyName
+                  ? `${order.shipping.companyName} · ${order.shipping.serviceName}`
+                  : order.shipping.serviceName}
+                {order.shipping.deliveryTime != null &&
+                  ` · ${messages.texts.deliveryTime(order.shipping.deliveryTime)}`}
+              </Text>
+            )}
+            <OrderTotals
+              subtotal={order.subtotal}
+              shippingCost={order.shippingCost}
+              total={order.total}
+            />
+          </Section>
+        )}
 
         {addressText && (
           <Section>
@@ -75,13 +83,14 @@ export const BuyConfirmModal = ({
         <Section>
           <SectionTitle>{messages.texts.paymentMethod}</SectionTitle>
           <Text>{PAYMENT_METHOD_LABELS[paymentMethod]}</Text>
-          {isCard && cardData && (
+          {card && (
             <>
-              <Text size="sm">{cardData.cardName}</Text>
+              {card.lastFourDigits && <Text size="sm">**** **** **** {card.lastFourDigits}</Text>}
               <Text size="sm">
-                **** **** **** {cardData.cardNumber.replace(/\D/g, '').slice(-4)}
+                {card.installments}x {formatNumberToPrice(card.installmentAmount)}
+                {card.totalAmount !== order?.total &&
+                  ` (${messages.texts.total}: ${formatNumberToPrice(card.totalAmount)})`}
               </Text>
-              <Text size="sm">{messages.texts.cardExpiration}: {cardData.cardExpiration}</Text>
             </>
           )}
         </Section>

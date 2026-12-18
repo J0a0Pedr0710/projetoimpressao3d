@@ -84,7 +84,7 @@ export const useBillingAddressCreateForm = () => {
         if (!isCurrentRequest) return;
         setIsCepValid(false);
         setDisableFields([...fields]);
-        setError('billingAddress.cep', { type: 'manual', message: messages.error.zipCodeError });
+        setError('billingAddress.cep', { type: 'manual', message: messages.errors.zipCodeError });
       });
 
     return () => {
@@ -100,7 +100,7 @@ export const useBillingAddressCreateForm = () => {
     const addressCep = data.billingAddress?.cep ?? '';
 
     if (!verifyCep({ cep: addressCep, shortCountry: country }) || !isCepValid) {
-      setError('billingAddress.cep', { type: 'manual', message: messages.error.zipCodeError });
+      setError('billingAddress.cep', { type: 'manual', message: messages.errors.zipCodeError });
       return;
     }
 

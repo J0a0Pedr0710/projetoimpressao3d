@@ -1,6 +1,6 @@
-import type { ICreateOrderAddress } from 'props';
+import type { IOrder } from 'models';
 
-import type { ICardData } from '@/features/catalog/organisms/buyPaymentModal/types';
+import type { ICardPaymentData } from '@/features/cart/hooks/useCardForm';
 import type { EPaymentMethod } from '@/types/enum';
 
 export type IBuyConfirmModal = {
@@ -8,10 +8,7 @@ export type IBuyConfirmModal = {
   onClose: () => void;
   onEdit: () => void;
   onFinalize: () => void;
-  productName: string;
-  quantity: number;
-  unitPrice: number;
-  address: ICreateOrderAddress | null;
+  order: IOrder | null;
   paymentMethod: EPaymentMethod;
-  cardData?: ICardData;
+  card?: ICardPaymentData;
 };

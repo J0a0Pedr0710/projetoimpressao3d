@@ -23,7 +23,7 @@ export const ProfilePersonalForm = ({
   isEditing,
 }: IProfilePersonalData) => {
   const { loading } = useApp();
-  const { firstName, lastName, typeDocumentLabel, document, mail } = messages.label;
+  const { firstName, lastName, typeDocumentLabel, document, mail } = messages.labels;
 
   const location = useLocation();
   const showEditButton = location.state?.fromMyData === true;

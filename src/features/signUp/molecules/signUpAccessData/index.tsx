@@ -1,10 +1,10 @@
 import { useState } from 'react';
 
 import { messages } from '@/assets/messages';
-import { GridItem } from '@/features/shared/molecules/gridItem';
 import { Icon } from '@/features/shared/atoms/icons';
 import { Title } from '@/features/shared/atoms/title';
 import { ControlInput } from '@/features/shared/molecules/controlInput';
+import { GridItem } from '@/features/shared/molecules/gridItem';
 import { PasswordRulesDisplay } from '@/features/shared/molecules/passwordRulesDisplay';
 
 import type { ISignUpAccessData } from './types';
@@ -20,7 +20,7 @@ export const SignUpAccessData = ({
   onClickConfirmAdornment,
 }: ISignUpAccessData) => {
   const { accessData } = messages.titles;
-  const { mail, password, repeatPassword } = messages.label;
+  const { mail, password, repeatPassword } = messages.labels;
 
   const [isRepeatPasswordFocused, setIsRepeatPasswordFocused] = useState(false);
 

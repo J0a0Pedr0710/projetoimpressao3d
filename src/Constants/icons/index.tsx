@@ -1,7 +1,6 @@
-import type { IIconStyle } from '@/types/components';
-
 import { ProjetoIcons } from '@/assets/icons';
 import { Flag } from '@/features/shared/atoms/flag';
+import type { IIconStyle } from '@/types/components';
 
 const FlagIcons = {
   AF: ({ size }: IIconStyle) => <Flag icon="AF" size={size} />,

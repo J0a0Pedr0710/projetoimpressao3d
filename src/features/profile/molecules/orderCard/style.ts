@@ -1,3 +1,4 @@
+import type { IPaymentStatus } from 'models';
 import styled from 'styled-components';
 
 export const OrderCardWrapper = styled.div`
@@ -39,22 +40,34 @@ export const OrderCardItemImg = styled.img`
   border: 1px solid ${({ theme }) => theme.colors.neutral300};
 `;
 
-export const OrderCardTotal = styled.div`
-  display: flex;
-  justify-content: flex-end;
-  font-weight: 600;
-`;
+const NEGATIVE_STATUSES = ['rejected', 'canceled', 'refunded', 'charged_back'];
 
-export const StatusBadge = styled.span<{ status: 'pending' | 'paid' | 'canceled' }>`
+/** `$status` (transient prop) evita repassar o atributo para o DOM. */
+export const StatusBadge = styled.span<{ $status: IPaymentStatus | 'neutral' }>`
   font-size: ${({ theme }) => theme.size[3]};
   font-weight: 600;
   padding: ${({ theme }) => `${theme.size[1]} ${theme.size[3]}`};
   border-radius: ${({ theme }) => theme.size[20]};
-  background: ${({ theme, status }) =>
-    status === 'paid'
+  background: ${({ theme, $status }) =>
+    $status === 'paid'
       ? theme.colors.success
-      : status === 'canceled'
+      : NEGATIVE_STATUSES.includes($status)
         ? theme.colors.error
-        : theme.colors.warning};
+        : $status === 'neutral'
+          ? theme.colors.neutral500
+          : theme.colors.warning};
   color: ${({ theme }) => theme.colors.neutral50};
+`;
+
+export const OrderCardBadges = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: ${({ theme }) => theme.size[2]};
+`;
+
+export const OrderCardSummary = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: ${({ theme }) => theme.size[1]};
 `;

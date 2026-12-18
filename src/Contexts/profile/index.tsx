@@ -113,7 +113,7 @@ export const ProfileProvider = ({ children }: IProvider) => {
         .catch((error) => {
           if (!isCurrent()) return;
 
-          openAlert(typeof error === 'string' ? error : messages.error.unknownError, 'error');
+          openAlert(typeof error === 'string' ? error : messages.errors.unknownError, 'error');
         })
         .finally(() => {
           if (isCurrent()) setLoading(false);
@@ -146,7 +146,7 @@ export const ProfileProvider = ({ children }: IProvider) => {
       openAlert(messages.success.addressRemoved, 'success');
       return true;
     } catch (error) {
-      openAlert(typeof error === 'string' ? error : messages.error.unknownError, 'error');
+      openAlert(typeof error === 'string' ? error : messages.errors.unknownError, 'error');
       return false;
     } finally {
       setLoading(false);
@@ -160,7 +160,7 @@ export const ProfileProvider = ({ children }: IProvider) => {
       await loadProfile();
       return true;
     } catch (error) {
-      openAlert(typeof error === 'string' ? error : messages.error.unknownError, 'error');
+      openAlert(typeof error === 'string' ? error : messages.errors.unknownError, 'error');
       return false;
     } finally {
       setLoading(false);
@@ -174,7 +174,7 @@ export const ProfileProvider = ({ children }: IProvider) => {
       await loadProfile();
       return true;
     } catch (error) {
-      openAlert(typeof error === 'string' ? error : messages.error.unknownError, 'error');
+      openAlert(typeof error === 'string' ? error : messages.errors.unknownError, 'error');
       return false;
     } finally {
       setLoading(false);
@@ -188,7 +188,7 @@ export const ProfileProvider = ({ children }: IProvider) => {
       await loadProfile();
       return true;
     } catch (error) {
-      openAlert(typeof error === 'string' ? error : messages.error.unknownError, 'error');
+      openAlert(typeof error === 'string' ? error : messages.errors.unknownError, 'error');
       return false;
     } finally {
       setLoading(false);

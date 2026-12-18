@@ -126,6 +126,6 @@ describe('useProfileAddressEditForm', () => {
 
     const { openAlert } = useApp();
 
-    expect(openAlert).toHaveBeenCalledWith(messages.error.unknownError, 'error');
+    expect(openAlert).toHaveBeenCalledWith(messages.errors.unknownError, 'error');
   });
 });

@@ -20,7 +20,7 @@ import { setFormValues } from '@/utils/services/setFormValues';
 import { verifyDocumentByType } from '@/utils/verify/verifyDocuments';
 
 export const useProfilePersonalDataForm = () => {
-  const { unknownError, invalidDocument } = messages.error;
+  const { unknownError, invalidDocument } = messages.errors;
   const navigate = useNavigate();
 
   const {

@@ -125,7 +125,7 @@ describe('useProfilePersonalDataForm', () => {
 
     const { openAlert } = useApp();
 
-    expect(openAlert).toHaveBeenCalledWith(messages.error.unknownError, 'error');
+    expect(openAlert).toHaveBeenCalledWith(messages.errors.unknownError, 'error');
   });
 
   it('should change document type', () => {

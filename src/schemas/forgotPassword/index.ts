@@ -3,7 +3,7 @@ import z from 'zod';
 
 import { messages } from '@/assets/messages';
 
-const { invalidMail } = messages.error;
+const { invalidMail } = messages.errors;
 
 export const schema = z.object({
   email: z.string().email({ message: invalidMail }),
@@ -15,8 +15,8 @@ export const forgotPasswordSchema = {
   resolver,
 };
 
-const { passwordNotMatch } = messages.texts;
-const { passValidationErrorMessage } = messages.error;
+const { passwordsDoNotMatch: passwordNotMatch } = messages.errors;
+const { passValidationErrorMessage } = messages.errors;
 const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).+$/;
 
 export const PasswordSchema = z

@@ -2,7 +2,6 @@ import { useState } from 'react';
 
 import { jwtDecode } from 'jwt-decode';
 import type { IUser } from 'models';
-import type { ISignIn } from '@/types/props';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 
@@ -10,6 +9,7 @@ import { messages } from '@/assets/messages';
 import { useApp, useAuth, useSignUpContext } from '@/contexts';
 import { authController } from '@/controllers/authController';
 import { signInSchema } from '@/schemas/signIn';
+import type { ISignIn } from '@/types/props';
 
 export const useSignIn = () => {
   const {
@@ -25,7 +25,7 @@ export const useSignIn = () => {
   const { setUserEmail } = useSignUpContext();
   const [showPassword, setShowPassword] = useState(false);
 
-  const { loginError } = messages.error;
+  const { loginError } = messages.errors;
 
   function handleSignUpButton() {
     navigate('/sign-up');
@@ -48,7 +48,7 @@ export const useSignIn = () => {
       })
       .catch((errorMessage) => {
         openAlert(errorMessage ?? loginError, 'error');
-        if (errorMessage?.includes(messages.error.userNotConfirmed)) {
+        if (errorMessage?.includes(messages.errors.userNotConfirmed)) {
           setUserEmail(data.email);
           navigate('/sign-up/confirm');
         }

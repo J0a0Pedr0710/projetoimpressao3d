@@ -1,6 +1,5 @@
 import { useState } from 'react';
 
-import type { IUseForgotPassword, IUseUpdatePassword } from '@/types/props';
 import { useForm } from 'react-hook-form';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 
@@ -12,6 +11,7 @@ import {
   forgotPasswordSchema,
   updatePasswordFormOptions,
 } from '@/schemas/forgotPassword';
+import type { IUseForgotPassword, IUseUpdatePassword } from '@/types/props';
 
 export const useForgotPassword = () => {
   const {
@@ -23,7 +23,7 @@ export const useForgotPassword = () => {
   } = useForm<IUseForgotPassword>(forgotPasswordSchema);
 
   const { openAlert, setLoading } = useApp();
-  const { forgotPasswordError } = messages.error;
+  const { forgotPasswordError } = messages.errors;
   const navigate = useNavigate();
 
   const onSubmit = handleSubmit((input) => {
@@ -77,7 +77,7 @@ export const useUpdatePassword = () => {
   } = useForm<UpdatePasswordFormData>(updatePasswordFormOptions);
 
   const { openAlert, setLoading } = useApp();
-  const { updatePasswordError, expiredOrInvalidLink } = messages.error;
+  const { updatePasswordError, expiredOrInvalidLink } = messages.errors;
   const { successfullyResetPassword } = messages.success;
   const navigate = useNavigate();
 

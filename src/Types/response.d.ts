@@ -1,4 +1,13 @@
-import type { ICartItem, INotification, IProduct, IProductCartItem } from 'models';
+import type {
+  ICart,
+  IInstallmentPlan,
+  INotification,
+  IOrder,
+  IPaymentStatus,
+  IPaymentType,
+  IProduct,
+  IShippingOption,
+} from 'models';
 
 import type { ETypeDocuments } from '@/types/enum';
 import type { IDocuments } from '@/types/props';
@@ -33,79 +42,29 @@ declare module 'response' {
     stateAbbreviation: string;
   };
 
-  type ICartItemResponse = {
-    cart: ICartItem[];
+  type ICartResponse = {
+    cart: ICart;
   };
 
-  type IProductCartResponse = {
-    cart: IProductCartItem[];
+  type IShippingQuoteResponse = {
+    cep: string;
+    subtotal: number;
+    options: IShippingOption[];
   };
 
   type IOrdersResponse = {
-    orders: Array<{
-      _id: string;
-      userId: string;
-      shippingAddress: {
-        cep: string;
-        street: string;
-        number: string;
-        complement?: string;
-        neighborhood: string;
-        city: string;
-        state: string;
-      };
-      items: Array<{
-        productId: string;
-        quantity: number;
-        price: number;
-        name: string;
-        imgUrl?: string;
-        _id: string;
-      }>;
-      total: number;
-      status: 'pending' | 'paid' | 'canceled';
-      created_at: string;
-      updated_at: string;
-    }>;
+    orders: IOrder[];
   };
 
-  type ICreateOrderResponse = {
-    order: {
-      id: string;
-      userId: string;
-      shippingAddress: {
-        cep: string;
-        street: string;
-        number: string;
-        complement: string | null;
-        neighborhood: string;
-        city: string;
-        state: string;
-      };
-      items: Array<{
-        productId: string;
-        quantity: number;
-        price: number;
-        name: string;
-        imgUrl: string | null;
-      }>;
-      total: number;
-      status: 'pending' | 'paid' | 'canceled';
-      created_at: string | null;
-    };
+  type IOrderResponse = {
+    order: IOrder;
   };
 
-  type ICheckoutResponse = {
-    transactionId: string;
+  type ICreateOrderResponse = IOrderResponse;
+
+  type IInstallmentsResponse = {
     amount: number;
-    expiresAt?: string;
-    qrCode?: string;
-    qrCodeUrl?: string;
-    barcode?: string;
-    line?: string;
-    url?: string;
-    status: string;
-    cartUpdated: ICartItem[];
+    plans: IInstallmentPlan[];
   };
 
   type IProfileResponse = {
@@ -220,12 +179,25 @@ declare module 'response' {
   type IPaymentResponse = {
     payment: {
       paymentId: string;
-      status: string;
+      paymentType: IPaymentType;
       paymentMethodId: string;
-      pixQrCode?: string;
-      pixQrCodeBase64?: string;
-      boletoUrl?: string;
-      boletoBarCode?: string;
+      status: IPaymentStatus;
+      statusDetail: string | null;
+      installments: number | null;
+      pixQrCode: string | null;
+      pixQrCodeBase64: string | null;
+      ticketUrl: string | null;
+      boletoBarCode: string | null;
+      boletoDigitableLine: string | null;
+      expiresAt: string | null;
     };
+  };
+
+  type IApiError = {
+    message: string | null;
+    code: string | null;
+    status: number | null;
+    currentTotal?: number;
+    productNames?: string[];
   };
 }

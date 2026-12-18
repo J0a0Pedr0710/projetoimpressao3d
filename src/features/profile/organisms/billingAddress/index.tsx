@@ -10,7 +10,8 @@ import { getCountryMask } from '@/utils/services/getCountryMask';
 import type { IBillingAddressFormProps } from './types';
 
 export const BillingAddress = ({ control, errors, disableFields }: IBillingAddressFormProps) => {
-  const { street, cep, stateProvince, city, number, complement, neighborhood, phone } = messages.label;
+  const { street, cep, stateProvince, city, number, complement, neighborhood, phone } =
+    messages.labels;
 
   return (
     <>

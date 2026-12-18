@@ -2,10 +2,10 @@ import { messages } from '@/assets/messages';
 import { getWhatsappMessageLink } from '@/utils/services/sendWhatsappMessage';
 
 export const useHelpWhatsapp = () => {
-  const { helpWhatsappMessages } = messages.texts;
+  const { helpWhatsappMessage } = messages.texts;
 
   const fnViewPostageWhatsapp = () =>
-    window.open(getWhatsappMessageLink(helpWhatsappMessages), '_blank');
+    window.open(getWhatsappMessageLink(helpWhatsappMessage), '_blank');
 
   return { fnViewPostageWhatsapp };
 };
