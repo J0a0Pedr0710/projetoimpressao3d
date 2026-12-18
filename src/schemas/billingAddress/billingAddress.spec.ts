@@ -30,31 +30,31 @@ describe('billingAddressSchema', () => {
   it('fails when name is empty', () => {
     const result = billingAddressSchema.safeParse(createValidData({ name: '' }));
     const issue = result.error?.issues.find((i) => i.path.includes('name'));
-    expect(issue?.message).toBe(messages.error.invalidValue);
+    expect(issue?.message).toBe(messages.errors.invalidValue);
   });
 
   it('fails when name exceeds 100 characters', () => {
     const result = billingAddressSchema.safeParse(createValidData({ name: 'a'.repeat(101) }));
     const issue = result.error?.issues.find((i) => i.path.includes('name'));
-    expect(issue?.message).toBe(messages.error.maxChar(100));
+    expect(issue?.message).toBe(messages.errors.maxChar(100));
   });
 
   it('fails when street is empty', () => {
     const result = billingAddressSchema.safeParse(createValidData({ street: '' }));
     const issue = result.error?.issues.find((i) => i.path.includes('street'));
-    expect(issue?.message).toBe(messages.error.invalidValue);
+    expect(issue?.message).toBe(messages.errors.invalidValue);
   });
 
   it('fails when number is empty', () => {
     const result = billingAddressSchema.safeParse(createValidData({ number: '' }));
     const issue = result.error?.issues.find((i) => i.path.includes('number'));
-    expect(issue?.message).toBe(messages.error.invalidValue);
+    expect(issue?.message).toBe(messages.errors.invalidValue);
   });
 
   it('fails when city is empty', () => {
     const result = billingAddressSchema.safeParse(createValidData({ city: '' }));
     const issue = result.error?.issues.find((i) => i.path.includes('city'));
-    expect(issue?.message).toBe(messages.error.invalidValue);
+    expect(issue?.message).toBe(messages.errors.invalidValue);
   });
 
   it('accepts null complement', () => {

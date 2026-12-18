@@ -1,8 +1,12 @@
 import type { Dispatch, ReactNode, SetStateAction } from 'react';
 
-import type { IBillingAddress, INotification, IProfile, IUser } from 'models';
+import type { IBillingAddress, ICart, INotification, IProfile, IUser } from 'models';
 
-import type { IWalletMenuTransactions, IWalletTransactions, IBillingAddressInputModel } from '@/types/props';
+import type {
+  IBillingAddressInputModel,
+  IWalletMenuTransactions,
+  IWalletTransactions,
+} from '@/types/props';
 
 import type { ETransactionStatus } from './enum';
 
@@ -47,42 +51,15 @@ declare module 'contexts' {
   };
 
   type ICartContext = {
-    cart: ICartItem[];
-    paymentMethod: ICartPaymentMethod | null;
-    setPaymentMethod: IDispatch<ICartPaymentMethod | null>;
-    buyerDetails: IBuyerDetails;
-    setBuyerDetails: IDispatch<IBuyerDetails>;
-    setCart: IDispatch<ICartItem[]>;
-    updateCart: () => void;
-    selectedCart: string[];
-    setSelectedCart: IDispatch<string[]>;
+    cart: ICart | null;
+    /** Quantidade total de unidades no carrinho (badge da barra superior). */
+    cartCount: number;
     isLoadingCart: boolean;
-    installment: number;
-    setInstallment: IDispatch<number>;
-    creditCards: ICreditCard[];
-    setCreditCards: IDispatch<ICreditCard[]>;
-    couponDiscount: number;
-    setCouponDiscount: IDispatch<number>;
-    finalPrice: number;
-    totalDiscount: number;
-    projectDiscount: number;
-    totalPrice: number;
-    pix: IPix;
-    setPix: IDispatch<IPix>;
-    bill: IBill;
-    setBill: IDispatch<IBill>;
-    buyerDetailsAddress: IBuyerDetailsAddress;
-    setBuyerDetailsAddress: IDispatch<IBuyerDetailsAddress>;
-    urlPagarme: string | null;
-    setUrlPagarme: IDispatch<string | null>;
-    totalPagarmePrice: number;
-    setTotalPagarmePrice: IDispatch<number>;
-    isPagarmeConnectModalOpen: boolean;
-    setIsPagarmeConnectModalOpen: IDispatch<boolean>;
-    cartErrorMessage: string | null;
-    setCartErrorMessage: IDispatch<string | null>;
-    cartErrorTraceId: string | null;
-    setCartErrorTraceId: IDispatch<string | null>;
+    refreshCart: () => Promise<ICart | null>;
+    setCart: IDispatch<ICart | null>;
+    addItem: (productId: string, quantity: number) => Promise<boolean>;
+    updateItemQuantity: (productId: string, quantity: number) => Promise<boolean>;
+    removeItem: (productId: string) => Promise<boolean>;
   };
 
   type IProfileContext = {

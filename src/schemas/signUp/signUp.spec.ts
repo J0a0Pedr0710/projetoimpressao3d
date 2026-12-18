@@ -35,13 +35,13 @@ describe('signUpSchema', () => {
   it('should fail with invalid email', () => {
     const result = schema.safeParse(createValidData({ email: 'invalidemail' }));
     const issue = result.error?.issues.find((i) => i.path.includes('email'));
-    expect(issue?.message).toBe(messages.error.invalidMail);
+    expect(issue?.message).toBe(messages.errors.invalidMail);
   });
 
   it('should fail with weak password', () => {
     const result = schema.safeParse(createValidData({ password: 'abc', repeatPassword: 'abc' }));
     const issue = result.error?.issues.find((i) => i.path.includes('password'));
-    expect(issue?.message).toBe(messages.error.passValidationErrorMessage);
+    expect(issue?.message).toBe(messages.errors.passValidationErrorMessage);
   });
 
   it('should fail if repeatPassword does not match', () => {
@@ -52,24 +52,7 @@ describe('signUpSchema', () => {
       }),
     );
     const issue = result.error?.issues.find((i) => i.path.includes('repeatPassword'));
-    expect(issue?.message).toBe(messages.error.passwordsDoNotMatch);
-  });
-
-  it('should fail with invalid CPF', () => {
-    const result = schema.safeParse(
-      createValidData({
-        document: {
-          typeDocument: ETypeDocuments.CPF,
-          valueDocument: '111.111.111-11',
-        },
-      }),
-    );
-
-    expect(result.success).toBe(false);
-
-    const issue = result.error?.issues.find((i) => i.path.join('.') === 'document.valueDocument');
-
-    expect(issue?.message).toBe(messages.error.invalidDocument);
+    expect(issue?.message).toBe(messages.errors.passwordsDoNotMatch);
   });
 
   it('should pass with valid CPF', () => {
@@ -84,17 +67,9 @@ describe('signUpSchema', () => {
     expect(result.success).toBe(true);
   });
 
-  it('should fail if document is empty', () => {
-    const result = schema.safeParse(
-      createValidData({
-        document: {
-          typeDocument: ETypeDocuments.CPF,
-          valueDocument: '',
-        },
-      }),
-    );
-    const issue = result.error?.issues.find((i) => i.path.join('.') === 'document.valueDocument');
-    expect(issue?.message).toBe(messages.error.invalidDocument);
+  it('should not require a document at sign-up', () => {
+    const { document: _document, ...withoutDocument } = createValidData();
+    expect(schema.safeParse(withoutDocument).success).toBe(true);
   });
 
   it('should validate and omit country from signup data', () => {
@@ -107,12 +82,12 @@ describe('signUpSchema', () => {
     const longEmail = 'a'.repeat(95) + '@mail.com';
     const result = schema.safeParse(createValidData({ email: longEmail }));
     const issue = result.error?.issues.find((i) => i.path.includes('email'));
-    expect(issue?.message).toBe(messages.error.maxChar(100));
+    expect(issue?.message).toBe(messages.errors.maxChar(100));
   });
 
   it('should fail if acceptTerms is false', () => {
     const result = schema.safeParse(createValidData({ acceptTerms: false }));
     const issue = result.error?.issues.find((i) => i.path.includes('acceptTerms'));
-    expect(issue?.message).toBe(messages.error.acceptTerms);
+    expect(issue?.message).toBe(messages.errors.acceptTerms);
   });
 });

@@ -90,7 +90,7 @@ describe('useManagePassword', () => {
 
     const { openAlert } = useApp();
 
-    expect(openAlert).toHaveBeenCalledWith(messages.error.unknownError, 'error');
+    expect(openAlert).toHaveBeenCalledWith(messages.errors.unknownError, 'error');
   });
 
   it('should toggle password visibility states', () => {

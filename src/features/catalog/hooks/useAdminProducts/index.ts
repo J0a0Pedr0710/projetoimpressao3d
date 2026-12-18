@@ -21,7 +21,7 @@ export const useAdminProducts = () => {
         })
         .catch((error) => {
           if (!isCurrent()) return;
-          openAlert(typeof error === 'string' ? error : messages.error.unknownError, 'error');
+          openAlert(typeof error === 'string' ? error : messages.errors.unknownError, 'error');
         })
         .finally(() => {
           if (isCurrent()) setLoading(false);
@@ -40,7 +40,7 @@ export const useAdminProducts = () => {
           openAlert(messages.success.productRemoved, 'success');
         })
         .catch((error) => {
-          openAlert(typeof error === 'string' ? error : messages.error.unknownError, 'error');
+          openAlert(typeof error === 'string' ? error : messages.errors.unknownError, 'error');
         })
         .finally(() => setLoading(false));
     },

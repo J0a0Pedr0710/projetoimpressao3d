@@ -9,8 +9,8 @@ export const brazilCountry: ICountries = {
   short: 'BR',
   countryCode: '1058',
   ddi: '+55',
-  cepLength: 10,
-  mask: '99.999-999',
+  cepLength: 9,
+  mask: '99999-999',
   flag: 'brazil',
   phoneMask: (phone) => {
     if (phone.length > 10) return '(99) 99999-9999';

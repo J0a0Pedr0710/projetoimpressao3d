@@ -24,7 +24,7 @@ import { setFormValues } from '@/utils/services/setFormValues';
 import { verifyCep } from '@/utils/verify/verifyCep';
 
 export const useProfileAddressEditForm = () => {
-  const { unknownError } = messages.error;
+  const { unknownError } = messages.errors;
   const navigate = useNavigate();
   const { addressId } = useParams<{ addressId: string }>();
 
@@ -164,7 +164,7 @@ export const useProfileAddressEditForm = () => {
           setDisableFields([...fields]);
           setError('address.cep', {
             type: 'manual',
-            message: messages.error.zipCodeError,
+            message: messages.errors.zipCodeError,
           });
         } else {
           setIsCepValid(true);
@@ -190,7 +190,7 @@ export const useProfileAddressEditForm = () => {
     ) {
       setError('address.cep', {
         type: 'manual',
-        message: messages.error.zipCodeError,
+        message: messages.errors.zipCodeError,
       });
       return;
     }

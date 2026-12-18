@@ -17,8 +17,8 @@ export const useManagePassword = () => {
   } = useForm<IManagePasswordRequest>(managePasswordSchema);
 
   const { openAlert } = useApp();
-  const { passwordNotMatch } = messages.texts;
-  const { unknownError } = messages.error;
+  const { passwordsDoNotMatch: passwordNotMatch } = messages.errors;
+  const { unknownError } = messages.errors;
 
   const onSubmit = handleSubmit(
     (data) => {

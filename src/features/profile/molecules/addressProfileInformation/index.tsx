@@ -14,7 +14,7 @@ export const AddressProfileInformation = ({
   address,
   hideDeliveryInstructions = false,
 }: IAddressProfileInformation) => {
-  const { phone } = messages.label;
+  const { phone } = messages.labels;
   const { addDeliveryInstruction } = messages.texts;
   const maskCep = getCountryMask('BR');
   const cep = address.cep ? maskCep(address.cep) : '';

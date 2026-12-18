@@ -2,7 +2,6 @@ import type { IAppContext, IAuthContext, ICartContext } from '@/types/contexts';
 
 import { projectFaker } from '../common/faker';
 import { mockUser } from './models';
-import { mockBill, mockBuyerDetails, mockBuyerDetailsAddress, mockPix } from './props';
 
 export const mockAppContext: IAppContext = {
   loading: false,
@@ -33,40 +32,12 @@ export const mockAuthContext: IAuthContext = {
 };
 
 export const mockCartContext: ICartContext = {
-  cart: [],
-  paymentMethod: null,
-  setPaymentMethod: vi.fn(),
-  buyerDetails: mockBuyerDetails,
-  setBuyerDetails: vi.fn(),
+  cart: { items: [], subtotal: 0, hasUnavailableItems: false },
   setCart: vi.fn(),
-  updateCart: vi.fn(),
-  selectedCart: [],
-  setSelectedCart: vi.fn(),
+  cartCount: 0,
   isLoadingCart: false,
-  installment: 0,
-  setInstallment: vi.fn(),
-  creditCards: [],
-  setCreditCards: vi.fn(),
-  couponDiscount: 0,
-  setCouponDiscount: vi.fn(),
-  finalPrice: 0,
-  totalDiscount: 0,
-  projectDiscount: 0,
-  totalPrice: 0,
-  pix: mockPix,
-  setPix: vi.fn(),
-  bill: mockBill,
-  setBill: vi.fn(),
-  buyerDetailsAddress: mockBuyerDetailsAddress,
-  setBuyerDetailsAddress: vi.fn(),
-  urlPagarme: '',
-  setUrlPagarme: vi.fn(),
-  totalPagarmePrice: 0,
-  setTotalPagarmePrice: vi.fn(),
-  isPagarmeConnectModalOpen: false,
-  setIsPagarmeConnectModalOpen: vi.fn(),
-  cartErrorMessage: null,
-  setCartErrorMessage: vi.fn(),
-  cartErrorTraceId: null,
-  setCartErrorTraceId: vi.fn(),
+  refreshCart: vi.fn(),
+  addItem: vi.fn(),
+  updateItemQuantity: vi.fn(),
+  removeItem: vi.fn(),
 };

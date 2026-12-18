@@ -4,7 +4,7 @@ import z from 'zod';
 import { messages } from '@/assets/messages';
 
 const { passwordsDoNotMatch, minChar, invalidMail, maxChar, passValidationErrorMessage } =
-  messages.error;
+  messages.errors;
 
 const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/;
 
@@ -36,7 +36,7 @@ export const schema = z
     path: ['repeatPassword'],
   })
   .refine((data) => data.acceptTerms, {
-    message: messages.error.acceptTerms,
+    message: messages.errors.acceptTerms,
     path: ['acceptTerms'],
   });
 

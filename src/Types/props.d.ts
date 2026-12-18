@@ -55,45 +55,6 @@ declare module 'props' {
     countryCode?: string;
   };
 
-  type IPix = {
-    amount: number;
-    codeUrl: string;
-    code: string;
-  };
-
-  type IBuyerDetails = {
-    buyer: string;
-    document: string;
-    typeDocument: ETypeDocuments;
-    ddi: string;
-    phone?: string;
-    email: string;
-  };
-
-  type IBill = {
-    barcodeUrl: string;
-    pdfUrl: string;
-    barcode: string;
-    expDate: Date;
-  };
-
-  type IBuyerDetailsAddress = {
-    country: string;
-    state: string;
-    shortState: string;
-    city: string;
-    zipCode: string;
-    complement: string;
-    number: string;
-    street: string;
-    neighborhood: string;
-  };
-
-  type ICartItemsInputModel = {
-    _id: string;
-    type: string;
-  };
-
   type IAddProductToCart = {
     productId: string;
     quantity: number;
@@ -250,13 +211,20 @@ declare module 'props' {
     value: ETypeDocuments;
   };
 
-  type ICreateProduct = {
+  type IProductShippingData = {
+    weight?: number | null;
+    width?: number | null;
+    height?: number | null;
+    length?: number | null;
+  };
+
+  type ICreateProduct = IProductShippingData & {
     name: string;
     description: string;
     price: number;
   };
 
-  type IUpdateProduct = {
+  type IUpdateProduct = IProductShippingData & {
     name?: string;
     description?: string;
     price?: number;
@@ -266,39 +234,24 @@ declare module 'props' {
   type IMercadoPagoPayment =
     | {
         paymentType: 'card';
-        cardNumber: string;
-        cardholderName: string;
-        cardExpirationMonth: string;
-        cardExpirationYear: string;
-        securityCode: string;
+        token: string;
+        bin: string;
+        paymentMethodId: string;
+        cardType: 'credit_card' | 'debit_card';
         installments: number;
-        payer: { email: string; identification: { type: string; number: string } };
       }
-    | {
-        paymentType: 'pix';
-        payer: { email: string; identification: { type: string; number: string } };
-      }
-    | {
-        paymentType: 'boleto';
-        payer: {
-          email: string;
-          identification: { type: string; number: string };
-          firstName: string;
-          lastName: string;
-          address: {
-            zipCode: string;
-            streetName: string;
-            streetNumber: string;
-            neighborhood: string;
-            city: string;
-            federalUnit: string;
-          };
-        };
-      };
+    | { paymentType: 'pix' }
+    | { paymentType: 'boleto'; billingAddressId?: string };
 
-  type IBuyProduct = {
-    quantity: number;
+  type ICreateOrder = {
     address: ICreateOrderAddress;
-    payment: IMercadoPagoPayment;
+    shippingServiceId: number;
+    expectedTotal: number;
+    checkoutKey: string;
+  };
+
+  type IUpdateCartItem = {
+    productId: string;
+    quantity: number;
   };
 }

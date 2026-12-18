@@ -8,7 +8,7 @@ export const useUpdateProfileImage = () => {
   const { imgProfile, setProfileImg } = useProfile();
   const { openAlert, setLoading } = useApp();
 
-  const { unknownError, invalidFileType } = messages.error;
+  const { unknownError, invalidFileType } = messages.errors;
   const { noSelectFile } = messages.texts;
 
   const updateProfileImage = useCallback(

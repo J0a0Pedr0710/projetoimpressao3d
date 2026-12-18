@@ -16,7 +16,7 @@ export const CountrySelect = ({
   ...props
 }: ICountrySelect) => {
   const { isScreenSm } = useApp();
-  const { country: countryLabel } = messages.label;
+  const { country: countryLabel } = messages.labels;
   return (
     <Select
       {...props}

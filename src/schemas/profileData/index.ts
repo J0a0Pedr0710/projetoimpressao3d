@@ -3,18 +3,19 @@ import { z } from 'zod';
 
 import { messages } from '@/assets/messages';
 import { ETypeDocuments } from '@/types/enum';
+import { verifyDocumentByType } from '@/utils/verify/verifyDocuments';
 
-const { invalidValue } = messages.error;
+const { invalidValue } = messages.errors;
 
 export const schema = z.object({
   firstName: z
     .string()
     .min(1, { message: invalidValue })
-    .max(100, { message: messages.error.maxChar(100) }),
+    .max(100, { message: messages.errors.maxChar(100) }),
   lastName: z
     .string()
     .min(1, { message: invalidValue })
-    .max(100, { message: messages.error.maxChar(100) }),
+    .max(100, { message: messages.errors.maxChar(100) }),
   telephone: z.string().min(1, { message: invalidValue }).max(20, { message: invalidValue }),
   email: z.string().email({ message: invalidValue }).max(100),
   address: z.object({
@@ -22,25 +23,26 @@ export const schema = z.object({
     city: z
       .string()
       .min(0)
-      .max(56, { message: messages.error.maxChar(56) })
+      .max(56, { message: messages.errors.maxChar(56) })
       .optional(),
     state: z
       .string()
       .min(0)
-      .max(56, { message: messages.error.maxChar(56) })
+      .max(56, { message: messages.errors.maxChar(56) })
       .optional(),
     street: z
       .string()
       .min(2, { message: invalidValue })
-      .max(100, { message: messages.error.maxChar(100) }),
+      .max(100, { message: messages.errors.maxChar(100) }),
     number: z
       .string()
       .min(1, { message: invalidValue })
-      .max(10, { message: messages.error.maxChar(10) }),
+      .max(10, { message: messages.errors.maxChar(10) }),
     complement: z.string().max(100).optional().nullable(),
     neighborhood: z
       .string()
-      .max(56, { message: messages.error.maxChar(56) })
+      .min(2, { message: invalidValue })
+      .max(56, { message: messages.errors.maxChar(56) })
       .optional(),
     country: z.string().min(2, { message: invalidValue }).max(56),
     stateAbbreviation: z.string().optional(),
@@ -54,7 +56,21 @@ export const schema = z.object({
       }),
     )
     .min(1, { message: invalidValue })
-    .max(2, { message: invalidValue }),
+    .max(2, { message: invalidValue })
+    .superRefine((documents, ctx) => {
+      documents.forEach((document, index) => {
+        if (!document.valueDocument) return;
+        if (
+          !verifyDocumentByType(document.valueDocument, document.typeDocument as ETypeDocuments)
+        ) {
+          ctx.addIssue({
+            code: 'custom',
+            message: messages.errors.invalidDocument,
+            path: [index, 'valueDocument'],
+          });
+        }
+      });
+    }),
 });
 
 export const profilePersonalDataSchema = schema.pick({
@@ -79,7 +95,7 @@ export const profileAddressDataSchema = z.object({
     })
     .extend({
       cep: z.string().min(1, { message: invalidValue }),
-      neighborhood: z.string().min(1, { message: invalidValue }),
+      neighborhood: z.string().min(2, { message: invalidValue }),
     }),
 });
 

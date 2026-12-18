@@ -5,6 +5,7 @@ import {
   addProductRouteHandle,
   addProfileAddressRouteHandle,
   billingAddressesRouteHandle,
+  cartRouteHandle,
   catalogAdminRouteHandle,
   catalogRouteHandle,
   editBillingAddressRouteHandle,
@@ -18,6 +19,7 @@ import {
   profileRouteHandle,
 } from '@/constants/mainTemplateRouteHandles';
 import { About } from '@/features/about';
+import { CartPage } from '@/features/cart/pages/cartPage';
 import { AdminProductFormPage } from '@/features/catalog/pages/adminProductFormPage';
 import { AdminProductsPage } from '@/features/catalog/pages/adminProductsPage';
 import { CatalogPage } from '@/features/catalog/pages/catalogPage';
@@ -32,12 +34,12 @@ import { ProfileAddressPageEdit } from '@/features/profile/pages/profileAddressP
 import { ProfilePage } from '@/features/profile/pages/profilePage';
 import { ProfilePersonalDataPage } from '@/features/profile/pages/profilePersonalDataPage';
 import { RegisterAddresses } from '@/features/profile/pages/registeredAddresses';
-import { ConfirmRegistrationPage } from '@/features/signUp/pages/confirmRegistrationPage';
 import { EmailConfirmPage } from '@/features/register/pages/emailConfirmPage';
-import { EmailVerifiedPage } from '@/features/signUp/pages/emailVerifiedPage';
 import { ForgotPasswordPage } from '@/features/register/pages/forgotPasswordPage';
 import { RecoverPasswordPage } from '@/features/register/pages/recoverPasswordPage';
 import { SignInPage } from '@/features/signIn/pages/signInPage';
+import { ConfirmRegistrationPage } from '@/features/signUp/pages/confirmRegistrationPage';
+import { EmailVerifiedPage } from '@/features/signUp/pages/emailVerifiedPage';
 import { SignUpPage } from '@/features/signUp/pages/signUpPage';
 import { AuthenticatedLayout } from '@/routes/layouts/authenticatedLayout';
 import { PublicLayout } from '@/routes/layouts/publicLayout';
@@ -96,6 +98,13 @@ export const routeConfig: RouteObject[] = [
         handle: editProductRouteHandle,
       },
     ],
+  },
+
+  {
+    path: '/cart',
+    element: <AuthenticatedLayout />,
+    handle: cartRouteHandle,
+    children: [{ index: true, element: <CartPage /> }],
   },
 
   {

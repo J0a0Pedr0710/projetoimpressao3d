@@ -18,7 +18,7 @@ export const RecoverPasswordInput = ({
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
-  const { newPasswordLabel, repeatPassword } = messages.label;
+  const { newPasswordLabel, repeatPassword } = messages.labels;
   const { recoverPassword } = messages.texts;
 
   const toggleNewPasswordVisibility = () => {

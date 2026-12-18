@@ -1,9 +1,13 @@
 import { messages } from '@/assets/messages';
+import { useProfile } from '@/contexts';
+import { useOrderPayment } from '@/features/cart/hooks/useOrderPayment';
+import { OrderPaymentFlow } from '@/features/cart/organisms/orderPaymentFlow';
 import { useOrders } from '@/features/profile/hooks/useOrders';
 import { OrderCard } from '@/features/profile/molecules/orderCard';
 import { Button } from '@/features/shared/atoms/button';
 import { Icon } from '@/features/shared/atoms/icons';
 import { Title } from '@/features/shared/atoms/title';
+import { getPayerIdentification } from '@/utils/services/getPayerIdentification';
 
 import {
   Divider,
@@ -14,7 +18,9 @@ import {
 } from './style';
 
 export const MyOrders = () => {
-  const { orders } = useOrders();
+  const { orders, refresh } = useOrders();
+  const { profile } = useProfile();
+  const payment = useOrderPayment(() => void refresh());
   const { myOrders } = messages.titles;
   const { viewAll } = messages.texts;
 
@@ -36,9 +42,10 @@ export const MyOrders = () => {
 
       <MyOrderSummarySectionWrapper>
         {orders.map((order) => (
-          <OrderCard key={order.id} order={order} />
+          <OrderCard key={order.id} order={order} onPay={payment.startPayment} />
         ))}
       </MyOrderSummarySectionWrapper>
+      <OrderPaymentFlow payment={payment} identification={getPayerIdentification(profile)} />
     </MyOrdersWrapper>
   );
 };

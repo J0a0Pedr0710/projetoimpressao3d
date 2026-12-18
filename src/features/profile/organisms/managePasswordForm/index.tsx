@@ -3,15 +3,15 @@ import { useState } from 'react';
 import { messages } from '@/assets/messages';
 import { useManagePassword } from '@/features/profile/hooks/useManagePassword';
 import { Button } from '@/features/shared/atoms/button';
-import { GridContainer } from '@/features/shared/molecules/gridContainer';
-import { GridItem } from '@/features/shared/molecules/gridItem';
 import { Icon } from '@/features/shared/atoms/icons';
 import { ControlInput } from '@/features/shared/molecules/controlInput';
+import { GridContainer } from '@/features/shared/molecules/gridContainer';
+import { GridItem } from '@/features/shared/molecules/gridItem';
 import { PasswordRulesDisplay } from '@/features/shared/molecules/passwordRulesDisplay';
 
 export const ManagePasswordForm = () => {
   const { save } = messages.texts;
-  const { repeatPassword, newPasswordLabel, oldPassword } = messages.label;
+  const { repeatPassword, newPasswordLabel, oldPassword } = messages.labels;
 
   const {
     control,

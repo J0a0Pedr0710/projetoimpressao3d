@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
 
-import type { IAuthContext, IProvider } from '@/types/contexts';
 import { jwtDecode } from 'jwt-decode';
 import type { IUser } from 'models';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -11,6 +10,7 @@ import { emptyUser } from '@/constants/emptyValues';
 import { useApp } from '@/contexts';
 import { authController } from '@/controllers/authController';
 import { usePersistedState } from '@/hooks/usePersistedState';
+import type { IAuthContext, IProvider } from '@/types/contexts';
 
 export const AuthProvider = ({ children }: IProvider) => {
   const { openAlert, setLoading } = useApp();
@@ -19,7 +19,7 @@ export const AuthProvider = ({ children }: IProvider) => {
 
   const [user, setUser] = usePersistedState<IUser>('@project.user', emptyUser);
   const [isTokenValid, setIsTokenValid] = useState<boolean>(false);
-  const { authError } = messages.error;
+  const { authError } = messages.errors;
   const { pathname } = useLocation();
 
   const navigate = useNavigate();
@@ -38,12 +38,12 @@ export const AuthProvider = ({ children }: IProvider) => {
       setIsTokenValid(isValid);
 
       if (!isValid) {
-        openAlert(messages.error.sessionExpiredOnLogin, 'error');
+        openAlert(messages.errors.sessionExpiredOnLogin, 'error');
         logout();
       }
     } catch (error) {
       setIsTokenValid(false);
-      openAlert(error instanceof Error ? error.message : messages.error.tokenInvalid, 'error');
+      openAlert(error instanceof Error ? error.message : messages.errors.tokenInvalid, 'error');
       logout();
     }
   }, [token, openAlert]);

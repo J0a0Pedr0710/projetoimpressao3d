@@ -9,7 +9,7 @@ import type { ISignInAction } from './types';
 
 export const SignInAction = ({ control, errors }: ISignInAction) => {
   const [showPassword, setShowPassword] = useState(false);
-  const { mail, password } = messages.label;
+  const { mail, password } = messages.labels;
 
   const togglePasswordVisibility = () => {
     setShowPassword((prev) => !prev);

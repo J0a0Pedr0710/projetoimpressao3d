@@ -29,7 +29,7 @@ export const BillingAddressProvider = ({ children }: IProvider) => {
         })
         .catch((error) => {
           if (!isCurrent()) return;
-          openAlert(typeof error === 'string' ? error : messages.error.unknownError, 'error');
+          openAlert(typeof error === 'string' ? error : messages.errors.unknownError, 'error');
         });
     },
     [token, openAlert],
@@ -50,7 +50,7 @@ export const BillingAddressProvider = ({ children }: IProvider) => {
       openAlert(messages.success.billingAddressAdded, 'success');
       return true;
     } catch (error) {
-      openAlert(typeof error === 'string' ? error : messages.error.unknownError, 'error');
+      openAlert(typeof error === 'string' ? error : messages.errors.unknownError, 'error');
       return false;
     }
   };
@@ -62,7 +62,7 @@ export const BillingAddressProvider = ({ children }: IProvider) => {
       openAlert(messages.success.billingAddressRemoved, 'success');
       return true;
     } catch (error) {
-      openAlert(typeof error === 'string' ? error : messages.error.unknownError, 'error');
+      openAlert(typeof error === 'string' ? error : messages.errors.unknownError, 'error');
       return false;
     }
   };
@@ -70,13 +70,11 @@ export const BillingAddressProvider = ({ children }: IProvider) => {
   const updateBillingAddress = async (id: string, data: IBillingAddressInputModel) => {
     try {
       const response = await billingAddressController.updateBillingAddress(id, data);
-      setBillingAddresses((prev) =>
-        prev.map((a) => (a.id === id ? response.billingAddress : a)),
-      );
+      setBillingAddresses((prev) => prev.map((a) => (a.id === id ? response.billingAddress : a)));
       openAlert(messages.success.billingAddressUpdated, 'success');
       return true;
     } catch (error) {
-      openAlert(typeof error === 'string' ? error : messages.error.unknownError, 'error');
+      openAlert(typeof error === 'string' ? error : messages.errors.unknownError, 'error');
       return false;
     }
   };
@@ -84,13 +82,11 @@ export const BillingAddressProvider = ({ children }: IProvider) => {
   const setDefaultBillingAddress = async (id: string) => {
     try {
       await billingAddressController.setDefaultBillingAddress(id);
-      setBillingAddresses((prev) =>
-        prev.map((a) => ({ ...a, isDefault: a.id === id })),
-      );
+      setBillingAddresses((prev) => prev.map((a) => ({ ...a, isDefault: a.id === id })));
       openAlert(messages.success.billingAddressSetAsDefault, 'success');
       return true;
     } catch (error) {
-      openAlert(typeof error === 'string' ? error : messages.error.unknownError, 'error');
+      openAlert(typeof error === 'string' ? error : messages.errors.unknownError, 'error');
       return false;
     }
   };

@@ -14,6 +14,6 @@ describe('AccountActionsController', () => {
   it('rejects with the error message when the request fails', async () => {
     apiMock({ method: 'delete', error: true, data: { description: 'Unauthorized' } });
 
-    await expect(AccountActionsController.deleteAccount()).rejects.toBeDefined();
+    await expect(AccountActionsController.deleteAccount()).rejects.toBe('Unauthorized');
   });
 });

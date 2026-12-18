@@ -15,7 +15,7 @@ declare module 'tests' {
       | 'putForm'
       | 'patchForm';
     data: any;
-    instance?: 'apiPagarme' | 'apiProject3DServer';
+    instance?: 'apiProject3DServer';
     error?: boolean;
   };
 }

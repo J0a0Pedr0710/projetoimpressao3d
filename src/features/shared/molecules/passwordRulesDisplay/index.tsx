@@ -6,7 +6,7 @@ import type { IPasswordRulesDisplayProps } from './types';
 
 const { aSpecialCharacter, oneCapitalLetter, oneLowercaseLetter, lengthCharacters, oneNumber } =
   messages.texts;
-const { passwordsDoNotMatch } = messages.error;
+const { passwordsDoNotMatch } = messages.errors;
 
 const passwordRules = [
   { label: aSpecialCharacter, test: (pw: string) => /[!@#$%^&*]/.test(pw) },

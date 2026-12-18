@@ -32,7 +32,7 @@ export const useProduct = (productId?: string) => {
         .catch((error) => {
           if (!isCurrent()) return;
           setProduct(null);
-          openAlert(typeof error === 'string' ? error : messages.error.unknownError, 'error');
+          openAlert(typeof error === 'string' ? error : messages.errors.unknownError, 'error');
         })
         .finally(() => {
           if (isCurrent()) setLoading(false);

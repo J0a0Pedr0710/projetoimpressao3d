@@ -21,7 +21,7 @@ import { formatDocumentByType } from '@/utils/format/formatDocument';
 import { verifyCep } from '@/utils/verify/verifyCep';
 
 export const useProfileAddressCreateForm = () => {
-  const { unknownError } = messages.error;
+  const { unknownError } = messages.errors;
   const navigate = useNavigate();
 
   const {
@@ -130,7 +130,7 @@ export const useProfileAddressCreateForm = () => {
           setDisableFields([...fields]);
           setError('address.cep', {
             type: 'manual',
-            message: messages.error.zipCodeError,
+            message: messages.errors.zipCodeError,
           });
         } else {
           setIsCepValid(true);
@@ -156,7 +156,7 @@ export const useProfileAddressCreateForm = () => {
     ) {
       setError('address.cep', {
         type: 'manual',
-        message: messages.error.zipCodeError,
+        message: messages.errors.zipCodeError,
       });
       return;
     }

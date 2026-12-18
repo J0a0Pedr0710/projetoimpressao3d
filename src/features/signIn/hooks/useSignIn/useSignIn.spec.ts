@@ -84,7 +84,7 @@ describe('useSignIn', () => {
   it('should redirect to confirm sign-up when user is not confirmed', async () => {
     apiMock({
       method: 'post',
-      data: { error: messages.error.userNotConfirmed },
+      data: { error: messages.errors.userNotConfirmed },
       error: true,
       instance: 'apiProject3DServer',
     });
@@ -126,7 +126,7 @@ describe('useSignIn', () => {
       await result.current.onSubmit();
     });
 
-    expect(useApp().openAlert).toHaveBeenCalledWith(messages.error.loginError, 'error');
+    expect(useApp().openAlert).toHaveBeenCalledWith(messages.errors.loginError, 'error');
     expect(setLoading).toHaveBeenCalledWith(false);
   });
 });

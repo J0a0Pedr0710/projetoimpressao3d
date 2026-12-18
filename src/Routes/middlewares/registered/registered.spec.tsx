@@ -36,7 +36,8 @@ describe('RegisteredMiddlewares', () => {
       </RegisteredMiddlewares>,
     );
 
-    expect(Navigate).toHaveBeenCalledWith({ to: '/', replace: true }, expect.anything());
+    expect(vi.mocked(Navigate).mock.lastCall?.[0]).toEqual({ to: '/', replace: true });
+    expect(screen.queryByText('protected content')).toBeNull();
   });
 
   it('redirects to / when user is missing', () => {
@@ -49,6 +50,7 @@ describe('RegisteredMiddlewares', () => {
       </RegisteredMiddlewares>,
     );
 
-    expect(Navigate).toHaveBeenCalledWith({ to: '/', replace: true }, expect.anything());
+    expect(vi.mocked(Navigate).mock.lastCall?.[0]).toEqual({ to: '/', replace: true });
+    expect(screen.queryByText('protected content')).toBeNull();
   });
 });

@@ -6,7 +6,10 @@ import { authController } from '.';
 describe('authController', () => {
   it('sends credentials to the sign-in endpoint and returns the token response', async () => {
     const input = { email: 'user@example.com', password: 'Senha@123' };
-    const response = { token: 'jwt-token', user: { userId: '1', firstName: 'João', lastName: 'Silva' } };
+    const response = {
+      token: 'jwt-token',
+      user: { userId: '1', firstName: 'João', lastName: 'Silva' },
+    };
 
     apiMock({ method: 'post', data: response });
 
@@ -24,6 +27,8 @@ describe('authController', () => {
   it('rejects with the error message when sign-in fails', async () => {
     apiMock({ method: 'post', error: true, data: { description: 'Invalid credentials' } });
 
-    await expect(authController.signIn({ email: 'x@x.com', password: 'wrong' })).rejects.toBeDefined();
+    await expect(authController.signIn({ email: 'x@x.com', password: 'wrong' })).rejects.toBe(
+      'Invalid credentials',
+    );
   });
 });

@@ -37,7 +37,7 @@ export const useFavoriteProduct = () => {
           );
         })
         .catch((error) => {
-          openAlert(typeof error === 'string' ? error : messages.error.unknownError, 'error');
+          openAlert(typeof error === 'string' ? error : messages.errors.unknownError, 'error');
         })
         .finally(() => setLoading(false));
     },

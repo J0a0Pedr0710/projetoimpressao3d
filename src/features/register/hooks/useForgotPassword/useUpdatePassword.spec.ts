@@ -40,7 +40,7 @@ describe('useUpdatePassword', () => {
 
     const { openAlert } = useApp();
 
-    expect(openAlert).toHaveBeenCalledWith(messages.error.expiredOrInvalidLink, 'error');
+    expect(openAlert).toHaveBeenCalledWith(messages.errors.expiredOrInvalidLink, 'error');
   });
 
   it('should update password and navigate on success', async () => {
@@ -85,7 +85,7 @@ describe('useUpdatePassword', () => {
     const { openAlert } = useApp();
 
     expect(openAlert).toHaveBeenCalledWith('Erro', 'error');
-    expect(openAlert).toHaveBeenCalledWith(messages.error.updatePasswordError, 'error');
+    expect(openAlert).toHaveBeenCalledWith(messages.errors.updatePasswordError, 'error');
   });
 
   it('should toggle password visibility states', () => {

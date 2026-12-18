@@ -18,7 +18,7 @@ export const useAccountActions = () => {
         logout();
       })
       .catch((errorMessage) => {
-        openAlert(errorMessage ?? messages.error.unknownError, 'error');
+        openAlert(errorMessage ?? messages.errors.unknownError, 'error');
       })
       .finally(() => setLoading(false));
   };

@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 
 import { jwtDecode } from 'jwt-decode';
 import type { IUser } from 'models';
-import type { ISignUp } from '@/types/props';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 
@@ -11,14 +10,15 @@ import { useApp, useAuth, useSignUpContext } from '@/contexts';
 import { signUpController } from '@/controllers/signUpController';
 import type { SignUpFormData } from '@/features/signUp/hooks/useSignUp/types';
 import { signUpSchema } from '@/schemas/signUp';
+import type { ISignUp } from '@/types/props';
 
 export const useSignUp = () => {
   const { openAlert, setLoading } = useApp();
-  const { signUpError, noEmailFound } = messages.error;
+  const { signUpError, noEmailFound } = messages.errors;
   const { setUserEmail, userEmailForConfirmation, clearUserEmail } = useSignUpContext();
   const { setUser, setToken } = useAuth();
 
-  const { tokenDoesNotExist } = messages.error;
+  const { tokenDoesNotExist } = messages.errors;
 
   const {
     control,
@@ -61,7 +61,7 @@ export const useSignUp = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
-  const { invalidConfirmCode, sessionExpired, unknownError, tryAgainLater } = messages.error;
+  const { invalidConfirmCode, sessionExpired, unknownError, tryAgainLater } = messages.errors;
   const { newCodeSent } = messages.success;
 
   useEffect(() => {

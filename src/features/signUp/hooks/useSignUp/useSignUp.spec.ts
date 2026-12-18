@@ -108,7 +108,7 @@ describe('useSignUp', () => {
       await result.current.onSubmit();
     });
 
-    expect(useApp().openAlert).toHaveBeenCalledWith(messages.error.signUpError, 'error');
+    expect(useApp().openAlert).toHaveBeenCalledWith(messages.errors.signUpError, 'error');
   });
 
   it('should show error when confirmation code is invalid', async () => {
@@ -225,7 +225,7 @@ describe('useSignUp', () => {
       await result.current.handleResendCode();
     });
 
-    expect(useApp().openAlert).toHaveBeenCalledWith(messages.error.sessionExpired, 'error');
+    expect(useApp().openAlert).toHaveBeenCalledWith(messages.errors.sessionExpired, 'error');
   });
 
   it('should navigate to dashboard on handleAccessProject', () => {
